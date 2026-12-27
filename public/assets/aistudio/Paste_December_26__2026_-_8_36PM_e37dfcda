@@ -1,0 +1,1201 @@
+Bilgisayar Donanımı – 200 Çalışma Sorusu
+1. Bilgisayarların tarihçesinde erken dönem hesaplama araçlarından biri hangisidir?
+A) EDVAC
+B) Abaküs
+C) IBM PC
+D) ENIAC
+Doğru cevap: B) Abaküs
+2. Pascal'ın geliştirdiği mekanik hesap makinesi hangi adla bilinir?
+A) Pascaline
+B) Mark I
+C) UNIVAC
+D) Fark Makinesi
+Doğru cevap: A) Pascaline
+3. Leibniz'in hesaplama alanına katkısı hangisidir?
+A) İlk entegre devre
+B) İlk mikroişlemci
+C) Vakum tüpü
+D) Leibniz Çarkı
+Doğru cevap: D) Leibniz Çarkı
+4. Fark Makinesi tasarımıyla tanınan bilim insanı kimdir?
+A) Alan Turing
+B) John von Neumann
+C) Charles Babbage
+D) Blaise Pascal
+Doğru cevap: C) Charles Babbage
+5. Bilgisayar biliminin kuramsal temellerinde Turing makinesiyle tanınan kişi kimdir?
+A) Howard Aiken
+B) Blaise Pascal
+C) Gottfried Leibniz
+D) Alan Turing
+Doğru cevap: D) Alan Turing
+6. 1940'lı yıllarda üretilen Mark I hangi tür hesaplama sistemidir?
+A) Entegre devreli tablet
+B) Mikroişlemcili kişisel bilgisayar
+C) Transistörlü dizüstü bilgisayar
+D) Elektromekanik
+Doğru cevap: D) Elektromekanik
+7. ENIAC'ın temel elektronik bileşeni hangisidir?
+A) MOS bellek kartı
+B) Mikroişlemci
+C) SSD
+D) Vakum tüpü
+Doğru cevap: D) Vakum tüpü
+8. EDVAC ile ilişkilendirilen ve komutların bellekte saklanmasını esas alan mimari kimin adıyla anılır?
+A) Charles Babbage
+B) Blaise Pascal
+C) John von Neumann
+D) Douglas Engelbart
+Doğru cevap: C) John von Neumann
+9. İkinci kuşak bilgisayarlarda vakum tüplerinin yerini hangi bileşen almıştır?
+A) Manyetik disk
+B) Mikroişlemci
+C) Fiber optik kablo
+D) Transistör
+Doğru cevap: D) Transistör
+10. Üçüncü kuşak bilgisayarları karakterize eden teknoloji hangisidir?
+A) Kuantum işlemciler
+B) Entegre devreler
+C) Mekanik dişliler
+D) Vakum tüpleri
+Doğru cevap: B) Entegre devreler
+11. Dördüncü kuşak bilgisayarların temel teknolojisi hangisidir?
+A) Vakum tüpleri
+B) Elektromekanik röleler
+C) Mikroişlemciler
+D) Delikli kartlar
+Doğru cevap: C) Mikroişlemciler
+12. Beşinci kuşak bilgisayarların hedeflenen temel özelliği nedir?
+A) Yalnızca mekanik hesaplama
+B) Sadece delikli kart işleme
+C) Vakum tüplü hesaplama
+D) Yapay zekâ yetenekleri
+Doğru cevap: D) Yapay zekâ yetenekleri
+13. Bilgisayarın üç temel işlevi hangi sırayla gerçekleşir?
+A) Girdi, çıktı, işleme
+B) Çıktı, girdi, işleme
+C) Girdi, işleme, çıktı
+D) İşleme, çıktı, girdi
+Doğru cevap: C) Girdi, işleme, çıktı
+14. Aşağıdakilerden hangisi bir girdi birimidir?
+A) Hoparlör
+B) Klavye
+C) Monitör
+D) Yazıcı
+Doğru cevap: B) Klavye
+15. Aşağıdakilerden hangisi bir çıktı birimidir?
+A) Tarayıcı
+B) Fare
+C) Mikrofon
+D) Yazıcı
+Doğru cevap: D) Yazıcı
+16. Bilgisayarın elle tutulabilen fiziksel bileşenlerine ne ad verilir?
+A) Donanım
+B) Yazılım
+C) Algoritma
+D) Veri
+Doğru cevap: A) Donanım
+17. Bilgisayarda belirli işlemleri gerçekleştirmek üzere hazırlanmış komutlar bütününe ne ad verilir?
+A) Konektör
+B) Yazılım
+C) Anakart
+D) Güç kaynağı
+Doğru cevap: B) Yazılım
+18. CPU'nun matematiksel işlemlerine hangi örnek verilebilir?
+A) İki sayıyı toplamak
+B) Monitörün parlaklığını fiziksel olarak ölçmek
+C) Kâğıda mürekkep püskürtmek
+D) Klavye tuşuna basmak
+Doğru cevap: A) İki sayıyı toplamak
+19. CPU'nun mantıksal işlemine örnek hangisidir?
+A) Harddiski mekanik olarak döndürmek
+B) Ekrana ışık yaymak
+C) Elektrik gerilimini dönüştürmek
+D) Bir sayının diğerinden büyük olup olmadığını karşılaştırmak
+Doğru cevap: D) Bir sayının diğerinden büyük olup olmadığını karşılaştırmak
+20. Bir bayt kaç bitten oluşur?
+A) 4
+B) 8
+C) 16
+D) 32
+Doğru cevap: B) 8
+21. 32 bit veri kaç bayttır?
+A) 32
+B) 16
+C) 8
+D) 4
+Doğru cevap: D) 4
+22. Bilgisayarın ikilik sayı sisteminde kullandığı rakamlar hangileridir?
+A) 0 ve 1
+B) A ve B
+C) 0 ve 9
+D) 1 ve 2
+Doğru cevap: A) 0 ve 1
+23. Bilgisayarda mantık kapılarının oluşturulmasında temel yarı iletken eleman hangisidir?
+A) Transistör
+B) Konektör
+C) Fan
+D) Hoparlör
+Doğru cevap: A) Transistör
+24. Bilgisayarın bileşenleri arasında veri ve sinyal taşıyan iletişim yollarına ne ad verilir?
+A) Termal macun
+B) Piksel dizileri
+C) Veri yolları
+D) Sabit disk plakaları
+Doğru cevap: C) Veri yolları
+25. Anakartın temel görevi nedir?
+A) Ses sinyallerini tek başına yükseltmek
+B) Donanım bileşenlerini bağlamak ve iletişimlerini sağlamak
+C) Kâğıt üzerine baskı yapmak
+D) Ekrana dokunmayı algılamak
+Doğru cevap: B) Donanım bileşenlerini bağlamak ve iletişimlerini sağlamak
+26. Anakartın işlemci uyumluluğunu belirleyen başlıca özelliklerden biri nedir?
+A) Klavye düzeni
+B) Hoparlör çapı
+C) İşlemci soketi
+D) Monitör boyutu
+Doğru cevap: C) İşlemci soketi
+27. XT, AT ve ATX kavramları hangi donanımla ilişkilidir?
+A) Disk dosya sistemleri
+B) Fare algılama yöntemleri
+C) Anakart biçimleri
+D) Ekran çözünürlükleri
+Doğru cevap: C) Anakart biçimleri
+28. ATX anakart standardı hangi özelliğin düzenlenmesine yardımcı olur?
+A) Anakartın fiziksel boyutu ve bağlantı yerleşimi
+B) İnternet adresinin uzunluğu
+C) Monitörün renk derinliği
+D) Klavye harflerinin sırası
+Doğru cevap: A) Anakartın fiziksel boyutu ve bağlantı yerleşimi
+29. Geleneksel PS/2 bağlantı noktası hangi çevre birimleri için kullanılır?
+A) Hoparlör ve mikrofon
+B) Sabit disk ve SSD
+C) Klavye ve fare
+D) Monitör ve projeksiyon
+Doğru cevap: C) Klavye ve fare
+30. Eskiden yazıcıların bağlanmasında yaygın kullanılan LPT bağlantı noktası hangi türdedir?
+A) Optik port
+B) Paralel port
+C) Seri SATA portu
+D) PCI Express yuvası
+Doğru cevap: B) Paralel port
+31. COM portu hangi iletişim yöntemini kullanır?
+A) Optik iletişim
+B) Kablosuz kızılötesi iletişim
+C) Seri iletişim
+D) Paralel grafik iletişimi
+Doğru cevap: C) Seri iletişim
+32. Anakart üzerindeki RJ45 bağlantı noktası hangi amaçla kullanılır?
+A) Monitöre görüntü vermek
+B) Mikrofon bağlamak
+C) Kablolu ağa bağlanmak
+D) İşlemciyi beslemek
+Doğru cevap: C) Kablolu ağa bağlanmak
+33. Standart PC ses bağlantılarında açık mavi renkli Line In girişinin işlevi nedir?
+A) Hoparlöre çıkış vermek
+B) Ethernet bağlantısı kurmak
+C) Monitöre görüntü aktarmak
+D) Harici ses kaynağından ses almak
+Doğru cevap: D) Harici ses kaynağından ses almak
+34. PCI yuvasının temel kullanım amacı nedir?
+A) Klavye harflerini değiştirmek
+B) Genişleme kartlarını anakarta bağlamak
+C) İşlemci soğutucusunu sabitlemek
+D) Disk plakalarını döndürmek
+Doğru cevap: B) Genişleme kartlarını anakarta bağlamak
+35. PCI Express x16 yuvası çoğunlukla hangi donanım için kullanılır?
+A) CMOS pili
+B) Mikrofon
+C) Harici ekran kartı
+D) Optik fare
+Doğru cevap: C) Harici ekran kartı
+36. AGP yuvasının geliştirilme amacı nedir?
+A) Grafik kartı bağlantısını desteklemek
+B) RAM'i şarj etmek
+C) Ağ kablosu bağlamak
+D) Güç kaynağı voltajını ölçmek
+Doğru cevap: A) Grafik kartı bağlantısını desteklemek
+37. IDE (PATA) arabirimi hangi aygıtların bağlantısında kullanılmıştır?
+A) Sabit disk ve optik sürücü
+B) İşlemci ve RAM
+C) Monitör ve klavye
+D) Mikrofon ve hoparlör
+Doğru cevap: A) Sabit disk ve optik sürücü
+38. SATA arabiriminin IDE'den temel farkı nedir?
+A) Sadece işlemciye bağlanması
+B) Yalnızca analog ses aktarması
+C) Veriyi seri olarak iletmesi
+D) Radyo dalgası kullanması
+Doğru cevap: C) Veriyi seri olarak iletmesi
+39. RAM'in temel görevi nedir?
+A) Çalışan programların verilerini geçici olarak tutmak
+B) Görüntüyü kâğıda aktarmak
+C) Verileri elektrik kesintisinde mutlaka saklamak
+D) Şebeke gerilimini dönüştürmek
+Doğru cevap: A) Çalışan programların verilerini geçici olarak tutmak
+40. Bilgisayar kapatıldığında normal RAM'deki veriler ne olur?
+A) Kaybolur
+B) ROM'a taşınır
+C) Her zaman SSD'ye aktarılır
+D) Kalıcı olarak korunur
+Doğru cevap: A) Kaybolur
+41. Dizüstü bilgisayarlarda yaygın kullanılan küçük boyutlu RAM modülü hangisidir?
+A) SO-DIMM
+B) RJ45
+C) PCIe x16
+D) ATX
+Doğru cevap: A) SO-DIMM
+42. DDR belleklerde DDR kısaltması neyi ifade eder?
+A) Direct Data Register
+B) Double Data Rate
+C) Digital Disk Reader
+D) Dual Display Resolution
+Doğru cevap: B) Double Data Rate
+43. DDR2 ve DDR3 RAM modülleri için hangisi doğrudur?
+A) İkisi de kalıcı depolama aygıtıdır
+B) Farklı nesillerdir ve yuva uyumluluğu kontrol edilmelidir
+C) İkisi de görüntü bağlantı noktasıdır
+D) Her anakartta birbirinin yerine doğrudan takılırlar
+Doğru cevap: B) Farklı nesillerdir ve yuva uyumluluğu kontrol edilmelidir
+44. Pariteli RAM'in temel amacı nedir?
+A) Bazı bellek hatalarını tespit etmek
+B) Fan hızını düzenlemek
+C) İşlemci hızını otomatik artırmak
+D) Sabit disk kapasitesini büyütmek
+Doğru cevap: A) Bazı bellek hatalarını tespit etmek
+45. ROM'un RAM'e göre ayırt edici özelliği nedir?
+A) Her zaman işlemciden daha hızlı olması
+B) Mekanik parçalardan oluşması
+C) Elektrik kesildiğinde içeriğini koruyabilmesi
+D) Yalnızca görüntü saklaması
+Doğru cevap: C) Elektrik kesildiğinde içeriğini koruyabilmesi
+46. PROM belleğin temel özelliği nedir?
+A) Programlandıktan sonra normalde yeniden yazılamaması
+B) Her saat darbesinde silinmesi
+C) Manyetik plakalar içermesi
+D) Yalnızca RAM modülü olarak kullanılması
+Doğru cevap: A) Programlandıktan sonra normalde yeniden yazılamaması
+47. EPROM belleğin içeriği geleneksel olarak nasıl silinir?
+A) Fan hızını artırarak
+B) Manyetik alanla
+C) Morötesi ışıkla
+D) Ethernet sinyaliyle
+Doğru cevap: C) Morötesi ışıkla
+48. EEPROM belleğin EPROM'dan farkı nedir?
+A) Kalıcı veri saklayamaması
+B) Sadece morötesi ışıkla silinebilmesi
+C) Mekanik hareketle çalışması
+D) Elektriksel olarak silinip yeniden programlanabilmesi
+Doğru cevap: D) Elektriksel olarak silinip yeniden programlanabilmesi
+49. Anakart üzerindeki chipset (yonga seti) hangi işleve sahiptir?
+A) Ekranın fiziksel boyutunu değiştirmek
+B) Yazıcı mürekkebini ısıtmak
+C) Çeşitli sistem bileşenleri arasındaki iletişimi yönetmek
+D) Klavye tuşlarını mekanik olarak döndürmek
+Doğru cevap: C) Çeşitli sistem bileşenleri arasındaki iletişimi yönetmek
+50. Geleneksel kuzey köprüsü hangi bileşenlerle ilişkilidir?
+A) Disk plakası ve motoru
+B) Klavye, fare ve hoparlör kasası
+C) Yazıcı kâğıdı ve toner
+D) İşlemci, bellek ve yüksek hızlı grafik bağlantısı
+Doğru cevap: D) İşlemci, bellek ve yüksek hızlı grafik bağlantısı
+51. Geleneksel güney köprüsü hangi birimleri yönetir?
+A) USB, depolama ve diğer çevre birimi bağlantıları
+B) Yalnızca RAM hücreleri
+C) Monitörün ışık kaynağı
+D) Yalnızca işlemcinin aritmetik birimi
+Doğru cevap: A) USB, depolama ve diğer çevre birimi bağlantıları
+52. CMOS/BIOS pilinin temel amacı nedir?
+A) Ekran kartını tam yükte beslemek
+B) İşlemciye ana çalışma gücü sağlamak
+C) Sistem saati ve ilgili ayarların korunmasına yardımcı olmak
+D) Sabit diski döndürmek
+Doğru cevap: C) Sistem saati ve ilgili ayarların korunmasına yardımcı olmak
+53. CPU kısaltmasının Türkçe karşılığı nedir?
+A) Merkezi Depolama Birimi
+B) Sayısal Görüntü Birimi
+C) Çevresel Bağlantı Birimi
+D) Merkezi İşlem Birimi
+Doğru cevap: D) Merkezi İşlem Birimi
+54. İşlemcide aritmetik ve mantıksal işlemleri hangi birim gerçekleştirir?
+A) RAMDAC
+B) ROM
+C) ALU
+D) SATA
+Doğru cevap: C) ALU
+55. İşlemcinin kontrol birimi temel olarak ne yapar?
+A) Verileri manyetik plağa kaydeder
+B) Güç kaynağını mekanik olarak soğutur
+C) Komutları çözer ve ilgili işlemleri koordine eder
+D) Monitörün yenileme hızını ölçer
+Doğru cevap: C) Komutları çözer ve ilgili işlemleri koordine eder
+56. Komut setine göre RISC işlemci mimarisinin temel yaklaşımı nedir?
+A) Daha sade komutlardan oluşan komut seti
+B) Komut seti olmadan çalışma
+C) Her komutta zorunlu olarak çok karmaşık işlem
+D) Yalnızca analog veri işleme
+Doğru cevap: A) Daha sade komutlardan oluşan komut seti
+57. CISC işlemci mimarisi genel olarak hangi özelliğe sahiptir?
+A) Yalnızca tek bir komut türü
+B) Sadece optik sinyalleri işleme
+C) Daha karmaşık komutlar içeren komut seti
+D) İşlemci çekirdeği kullanmama
+Doğru cevap: C) Daha karmaşık komutlar içeren komut seti
+58. CPU önbelleğinin (cache) temel amacı nedir?
+A) Klavye girişini tamamen engellemek
+B) Ekran kartına analog sinyal sağlamak
+C) Sık kullanılan verilere hızlı erişim sağlamak
+D) Tüm dosyaları kalıcı olarak arşivlemek
+Doğru cevap: C) Sık kullanılan verilere hızlı erişim sağlamak
+59. İşlemci önbelleğinde L1 ile L2 karşılaştırıldığında genel olarak hangisi çekirdeğe daha yakındır?
+A) L2
+B) Her ikisi de ROM'dadır
+C) Her ikisi de sabit disktedir
+D) L1
+Doğru cevap: D) L1
+60. İşlemci ile diğer birimler arasında verilerin taşındığı hat hangisidir?
+A) Veri yolu
+B) Adres yolu
+C) Güç kablosu
+D) Saat pili
+Doğru cevap: A) Veri yolu
+61. İşlemcinin erişeceği bellek konumunu bildiren iletişim yolu hangisidir?
+A) Ses kablosu
+B) Adres yolu
+C) Optik görüntü yolu
+D) Veri yolu
+Doğru cevap: B) Adres yolu
+62. Okuma ve yazma gibi işlem sinyallerini ileten yol hangisidir?
+A) HDMI yolu
+B) Kontrol yolu
+C) Adres yolu
+D) Fan güç yolu
+Doğru cevap: B) Kontrol yolu
+63. İşlemci saat frekansının ölçü birimi hangisidir?
+A) Bayt
+B) Ohm
+C) İnç
+D) Hertz
+Doğru cevap: D) Hertz
+64. 2 GHz işlemci saat frekansı saniyede kaç saat çevrimine karşılık gelir?
+A) 2 milyar
+B) 200 bin
+C) 2 bin
+D) 2 milyon
+Doğru cevap: A) 2 milyar
+65. 100 MHz temel saat ve 30 çarpan değerine sahip bir işlemcinin frekansı nedir?
+A) 300 MHz
+B) 3 GHz
+C) 1 GHz
+D) 30 GHz
+Doğru cevap: B) 3 GHz
+66. Overclock işlemi ne anlama gelir?
+A) Bir bileşeni varsayılan çalışma frekansının üzerinde çalıştırmak
+B) Ekranın çözünürlüğünü azaltmak
+C) Sabit diski biçimlendirmek
+D) İşlemciyi fabrika frekansının altına sabitlemek
+Doğru cevap: A) Bir bileşeni varsayılan çalışma frekansının üzerinde çalıştırmak
+67. Hız aşırtma sırasında ortaya çıkabilecek temel risklerden biri nedir?
+A) Konektör sayısının çoğalması
+B) Artan ısı ve kararsızlık
+C) Diskin otomatik yedeklenmesi
+D) RAM kapasitesinin kendiliğinden artması
+Doğru cevap: B) Artan ısı ve kararsızlık
+68. Çift çekirdekli işlemci neyi ifade eder?
+A) Tek işlemci paketinde iki işlem çekirdeği bulunmasını
+B) İki ayrı sabit disk bulunmasını
+C) RAM'in iki kat kapasiteye çıkmasını
+D) İki farklı güç kaynağı bulunmasını
+Doğru cevap: A) Tek işlemci paketinde iki işlem çekirdeği bulunmasını
+69. Turbo Boost teknolojisinin temel amacı nedir?
+A) Sabit diski SSD'ye dönüştürmek
+B) Monitörün fiziksel boyutunu büyütmek
+C) Uygun güç ve sıcaklık koşullarında işlemci frekansını artırmak
+D) İşlemciyi sürekli en düşük frekansta tutmak
+Doğru cevap: C) Uygun güç ve sıcaklık koşullarında işlemci frekansını artırmak
+70. Soket tipi işlemci satın alınırken ilk kontrol edilmesi gereken uyumluluk hangisidir?
+A) Klavye düzeni
+B) Anakartın soket ve işlemci desteği
+C) Hoparlör bağlantısı
+D) Yazıcı toner türü
+Doğru cevap: B) Anakartın soket ve işlemci desteği
+71. 1971 yılında piyasaya çıkan ilk ticari mikroişlemci olarak tanınan model hangisidir?
+A) Intel Core i7
+B) Intel 4004
+C) AMD Athlon 64
+D) Intel Pentium 4
+Doğru cevap: B) Intel 4004
+72. İşlemci soğutucusunun metal kanatlarının amacı nedir?
+A) Isı dağıtım yüzeyini artırmak
+B) İşlemciye depolama kapasitesi eklemek
+C) MAC adresini değiştirmek
+D) Veri yolu genişliğini yükseltmek
+Doğru cevap: A) Isı dağıtım yüzeyini artırmak
+73. Termal macun hangi amaçla kullanılır?
+A) RAM yuvasını genişletmek
+B) Disk plakalarını yağlamak
+C) İşlemcinin elektrik pinlerini birbirine bağlamak
+D) İşlemci ile soğutucu arasındaki ısı transferini iyileştirmek
+Doğru cevap: D) İşlemci ile soğutucu arasındaki ısı transferini iyileştirmek
+74. Hava soğutmalı işlemcide fanın işlevi nedir?
+A) Soğutucu üzerinden hava akışı sağlamak
+B) RAM verisini saklamak
+C) Görüntü sinyalini analog yapmak
+D) İşlemci komutlarını çözmek
+Doğru cevap: A) Soğutucu üzerinden hava akışı sağlamak
+75. Sıvı soğutma sisteminde radyatörün amacı nedir?
+A) CPU'nun adres yolunu kontrol etmek
+B) Anakartın BIOS'unu güncellemek
+C) Sıvıyı kalıcı olarak depolama ortamı yapmak
+D) Soğutucu sıvıdaki ısıyı çevreye aktarmak
+Doğru cevap: D) Soğutucu sıvıdaki ısıyı çevreye aktarmak
+76. İşlemci aşırı ısındığında koruma amaçlı frekans düşürülmesi hangi sonucu doğurabilir?
+A) İşlemci performansının azalması
+B) Sabit disk kapasitesinin artması
+C) Monitör boyutunun küçülmesi
+D) RAM'in ROM'a dönüşmesi
+Doğru cevap: A) İşlemci performansının azalması
+77. Sabit diskin temel görevi nedir?
+A) Komutları çözmek
+B) İşlemciyi soğutmak
+C) Ekranın parlaklığını ayarlamak
+D) Verileri kalıcı biçimde depolamak
+Doğru cevap: D) Verileri kalıcı biçimde depolamak
+78. HDD'de verilerin saklandığı ortam nedir?
+A) LCD pikselleri
+B) Manyetik disk plakaları
+C) Optik fare sensörü
+D) İşlemci çekirdekleri
+Doğru cevap: B) Manyetik disk plakaları
+79. HDD'de plakaların dönmesini sağlayan parça hangisidir?
+A) Elektrikli motor
+B) Tampon bellek
+C) Okuma kafası
+D) SATA konektörü
+Doğru cevap: A) Elektrikli motor
+80. HDD'de verileri manyetik yüzeyden okuyan ve yazan birim hangisidir?
+A) Güç kaynağı fanı
+B) İşlemci soketi
+C) USB kontrolcüsü
+D) Okuma/yazma kafası
+Doğru cevap: D) Okuma/yazma kafası
+81. HDD'nin disk yüzeyindeki eş merkezli veri yollarına ne ad verilir?
+A) İz (track)
+B) Port
+C) Piksel
+D) Çekirdek
+Doğru cevap: A) İz (track)
+82. Disk üzerindeki sabit büyüklükteki adreslenebilir veri bölümüne ne ad verilir?
+A) Silindir motoru
+B) Sektör
+C) Entegre devre
+D) Konektör
+Doğru cevap: B) Sektör
+83. Bir HDD'nin farklı plakalarında aynı yarıçapta yer alan izlerin oluşturduğu yapıya ne ad verilir?
+A) Bölüm tablosu
+B) Tampon
+C) Sektör
+D) Silindir
+Doğru cevap: D) Silindir
+84. SSD'nin HDD'ye göre temel fiziksel farkı nedir?
+A) Manyetik disk plakaları kullanması
+B) Yalnızca harici olarak kullanılabilmesi
+C) Hareketli mekanik parça içermemesi
+D) Elektrik kesilince tüm veriyi kaybetmesi
+Doğru cevap: C) Hareketli mekanik parça içermemesi
+85. SSD'lerde verileri saklamak için yaygın olarak hangi teknoloji kullanılır?
+A) Vakum tüpü
+B) NAND flash bellek
+C) DRAM tamponu
+D) Manyetik teyp
+Doğru cevap: B) NAND flash bellek
+86. Hibrit disk (HHD/SSHD) hangi teknolojileri birleştirir?
+A) Optik disk ve RAM
+B) Klavye ve fare
+C) Manyetik disk ve flash bellek
+D) İşlemci ve ekran kartı
+Doğru cevap: C) Manyetik disk ve flash bellek
+87. HDD'de RPM parametresi neyi belirtir?
+A) Okuma kafasının genişliğini
+B) Dakikadaki dönüş sayısını
+C) Saniyedeki piksel sayısını
+D) Diskin kapasitesini
+Doğru cevap: B) Dakikadaki dönüş sayısını
+88. 5400 RPM değerindeki disk bir dakikada kaç tur döner?
+A) 324000
+B) 5400
+C) 540
+D) 90
+Doğru cevap: B) 5400
+89. HDD tampon belleğinin (buffer) temel işlevi nedir?
+A) Veri aktarımını hızlandırmaya yardımcı olmak
+B) Manyetik alanı tamamen yok etmek
+C) Disk plakalarını döndürmek
+D) Güç kaynağını değiştirmek
+Doğru cevap: A) Veri aktarımını hızlandırmaya yardımcı olmak
+90. Diskin seek time (konumlanma süresi) parametresi neyi ölçer?
+A) Kasanın boyutunu
+B) İşlemcinin saat frekansını
+C) Diskin dosya sayısını
+D) Kafanın istenen ize ulaşma süresini
+Doğru cevap: D) Kafanın istenen ize ulaşma süresini
+91. Disk kapasitesi hangi özelliği ifade eder?
+A) Dönüş hızını
+B) Depolayabileceği veri miktarını
+C) Gerilim seviyesini
+D) Konektör boyutunu
+Doğru cevap: B) Depolayabileceği veri miktarını
+92. PATA ifadesindeki P harfi hangi iletişim biçimini belirtir?
+A) Paralel
+B) Programlanabilir
+C) Paketli
+D) Pasif
+Doğru cevap: A) Paralel
+93. SAS depolama arabiriminin açılımı hangisidir?
+A) Synchronous Array Storage
+B) Storage Access System
+C) Serial Analog Signal
+D) Serial Attached SCSI
+Doğru cevap: D) Serial Attached SCSI
+94. SCSI disklerin özellikle kullanıldığı sistem türü hangisidir?
+A) Klavye matrisleri
+B) Sunucu sistemleri
+C) Kızılötesi kumandalar
+D) Analog monitörler
+Doğru cevap: B) Sunucu sistemleri
+95. Geleneksel IDE kablosuna iki sürücü bağlandığında hangi ayar önem taşır?
+A) SSID
+B) Master/slave
+C) RGB
+D) DPI
+Doğru cevap: B) Master/slave
+96. IDE disklerde master/slave ayarı geleneksel olarak hangi parçayla yapılır?
+A) RAM modülü
+B) Soğutucu
+C) HDMI konektörü
+D) Jumper
+Doğru cevap: D) Jumper
+97. Üst düzey disk biçimlendirme işleminin amacı nedir?
+A) Fiziksel disk plakası sayısını artırmak
+B) Disk bölümü üzerinde dosya sistemi oluşturmak
+C) CPU çekirdek sayısını yükseltmek
+D) Disk motorunun dönüş hızını artırmak
+Doğru cevap: B) Disk bölümü üzerinde dosya sistemi oluşturmak
+98. HDD üzerinde disk birleştirme işlemi neyi amaçlar?
+A) RAM kapasitesini artırmak
+B) Tüm dosyaları şifrelemek
+C) Parçalanmış dosya verilerini daha düzenli konumlara yerleştirmek
+D) Her diski fiziksel olarak birleştirmek
+Doğru cevap: C) Parçalanmış dosya verilerini daha düzenli konumlara yerleştirmek
+99. Disk bölümleme işlemi neyi sağlar?
+A) Diskin motorunu değiştirmeyi
+B) Bir fiziksel diski mantıksal bölümlere ayırmayı
+C) Bir işlemciyi çok çekirdekli yapmayı
+D) Kablolu ağı kablosuz ağa dönüştürmeyi
+Doğru cevap: B) Bir fiziksel diski mantıksal bölümlere ayırmayı
+100. Harici sabit disklerin temel avantajı nedir?
+A) Elektrik bağlantısı olmadan sürekli çalışabilmesi
+B) IP adresi atanmasını zorunlu kılması
+C) Her durumda RAM'den hızlı çalışması
+D) Verilerin taşınabilir biçimde depolanabilmesi
+Doğru cevap: D) Verilerin taşınabilir biçimde depolanabilmesi
+101. RAID 0'ın temel özelliği nedir?
+A) Tüm veriyi her diske aynen kopyalaması
+B) Veriyi diskler arasında şeritler halinde dağıtması ve yedeklilik sağlamaması
+C) Dağıtılmış eşlik bilgisi kullanması
+D) Tek diskte dosyaları sıkıştırması
+Doğru cevap: B) Veriyi diskler arasında şeritler halinde dağıtması ve yedeklilik sağlamaması
+102. RAID 1 hangi yöntemle veri yedekliliği sağlar?
+A) Şeritlere ayırma ve eşlik bilgisi kullanmama
+B) Disk birleştirme
+C) Aynalama
+D) Veri sıkıştırma
+Doğru cevap: C) Aynalama
+103. RAID 5 yapılandırmasında eşlik (parity) bilgisi nasıl tutulur?
+A) Her zaman ayrı bir USB diskte
+B) Yalnızca RAM üzerinde
+C) Yalnızca bir sabit eşlik diskinde
+D) Diskler arasında dağıtılarak
+Doğru cevap: D) Diskler arasında dağıtılarak
+104. RAID 5 için gerekli en az disk sayısı kaçtır?
+A) 1
+B) 2
+C) 3
+D) 5
+Doğru cevap: C) 3
+105. NAS cihazının temel işlevi nedir?
+A) Bilgisayarın güç kaynağını değiştirmek
+B) Ağdaki kullanıcılara depolama hizmeti sağlamak
+C) Klavye sinyallerini çözmek
+D) Monitörün yenileme oranını artırmak
+Doğru cevap: B) Ağdaki kullanıcılara depolama hizmeti sağlamak
+106. Klavye temel olarak hangi donanım kategorisindedir?
+A) Kalıcı depolama birimi
+B) Görüntü işleme birimi
+C) Girdi birimi
+D) Çıktı birimi
+Doğru cevap: C) Girdi birimi
+107. Klavye tuşları üzerindeki anahtarlar genellikle nasıl düzenlenir?
+A) Manyetik plakalar halinde
+B) Tek bir optik disk üzerinde
+C) Satır ve sütunlardan oluşan matris halinde
+D) İşlemci çekirdekleri halinde
+Doğru cevap: C) Satır ve sütunlardan oluşan matris halinde
+108. Kauçuk membranlı klavyede tuşa basıldığında ne gerçekleşir?
+A) Manyetik disk dönmeye başlar
+B) Monitörün çözünürlüğü değişir
+C) RAM bellekteki bütün veriler silinir
+D) İletken temas oluşarak ilgili tuş algılanır
+Doğru cevap: D) İletken temas oluşarak ilgili tuş algılanır
+109. F klavyenin geliştirilmesindeki temel amaç nedir?
+A) İşlemci frekansını artırmak
+B) Türkçe yazımına uygun harf yerleşimi sağlamak
+C) Sadece İngilizce karakterleri desteklemek
+D) Kablosuz ağ bağlantısını sağlamak
+Doğru cevap: B) Türkçe yazımına uygun harf yerleşimi sağlamak
+110. Q ve F klavyeler arasındaki temel farklılık nedir?
+A) Harflerin yerleşimi
+B) Bilgisayar işletim sistemi
+C) Sadece bağlayıcı tipi
+D) Tuşların elektrik gerilimi
+Doğru cevap: A) Harflerin yerleşimi
+111. Kablolu klavyenin bilgisayara bağlanabileceği yaygın portlar hangileridir?
+A) USB ve PS/2
+B) SATA ve IDE
+C) HDMI ve VGA
+D) SC ve BNC
+Doğru cevap: A) USB ve PS/2
+112. Sanal projeksiyon klavyesinin ayırt edici özelliği nedir?
+A) İşlemciyi hava ile soğutması
+B) Yalnızca analog ses üretmesi
+C) Her tuş için ayrı sabit disk kullanması
+D) Tuş düzenini bir yüzeye yansıtması
+Doğru cevap: D) Tuş düzenini bir yüzeye yansıtması
+113. Joystick'in bilgisayar sistemindeki temel görevi nedir?
+A) Veriyi kalıcı olarak saklamak
+B) Görüntüleri kâğıda basmak
+C) Yön ve hareket komutlarını girdi olarak vermek
+D) Ses sinyalini yükseltmek
+Doğru cevap: C) Yön ve hareket komutlarını girdi olarak vermek
+114. Bilgisayar faresinin geliştirilmesiyle tanınan mucit kimdir?
+A) Douglas Engelbart
+B) Charles Babbage
+C) Alan Turing
+D) John von Neumann
+Doğru cevap: A) Douglas Engelbart
+115. Mekanik toplu fare hareketi hangi bileşenle algılar?
+A) Sıvı kristal panel
+B) Manyetik disk plakası
+C) Top ve hareket aktaran makaralar
+D) Lazer yazıcı tamburu
+Doğru cevap: C) Top ve hareket aktaran makaralar
+116. Optik fare hareketi hangi yöntemle belirler?
+A) Sabit disk üzerindeki izleri okuyarak
+B) Aydınlatılan yüzeyin optik görüntülerindeki değişimi analiz ederek
+C) Klavye matrisindeki tuşları tarayarak
+D) Hoparlör titreşimlerini ölçerek
+Doğru cevap: B) Aydınlatılan yüzeyin optik görüntülerindeki değişimi analiz ederek
+117. Farenin DPI değeri genel olarak hangi özelliği belirtir?
+A) Kablosuz frekansının GHz değerini
+B) Fiziksel harekete karşılık algılanan konum değişiminin hassasiyetini
+C) Farenin pil kapasitesini
+D) Ekranın maksimum parlaklığını
+Doğru cevap: B) Fiziksel harekete karşılık algılanan konum değişiminin hassasiyetini
+118. Kablosuz farelerde bilgisayarla haberleşmede yaygın kullanılan teknoloji hangisidir?
+A) Koaksiyel video hattı
+B) SATA bağlantısı
+C) Paralel yazıcı portu
+D) Radyo frekansı
+Doğru cevap: D) Radyo frekansı
+119. Kızılötesi fare bağlantısında hangi iletişim ortamı kullanılır?
+A) Bakır Ethernet kablosu
+B) Ses dalgaları
+C) Kızılötesi ışık
+D) Manyetik disk yüzeyi
+Doğru cevap: C) Kızılötesi ışık
+120. Dokunsal (haptic) farelerin temel farkı nedir?
+A) Sadece metin yazabilmesi
+B) Sabit diski biçimlendirmesi
+C) Titreşim yoluyla dokunsal geri bildirim verebilmesi
+D) Yazıcının tonerini değiştirebilmesi
+Doğru cevap: C) Titreşim yoluyla dokunsal geri bildirim verebilmesi
+121. Bilgisayar kasasının temel görevi nedir?
+A) İç donanım bileşenlerini barındırıp korumak
+B) İşletim sistemini çalıştıran komutları çözmek
+C) Yalnızca veri depolamak
+D) Yalnızca ses üretmek
+Doğru cevap: A) İç donanım bileşenlerini barındırıp korumak
+122. Masa üzerinde yatay olarak kullanılan kasa türü hangisidir?
+A) Mini tower
+B) Desktop
+C) Full tower
+D) Midi tower
+Doğru cevap: B) Desktop
+123. Çok sayıda genişleme kartı ve sürücü için geniş iç hacim sunan kasa türü hangisidir?
+A) Mini tower
+B) Kompakt HTPC
+C) Full tower
+D) Slim
+Doğru cevap: C) Full tower
+124. Ev sinema sistemi amacıyla tasarlanan bilgisayar kasası hangisidir?
+A) HTPC
+B) PCI kart yuvası
+C) NAS disk bölümü
+D) ATX güç konektörü
+Doğru cevap: A) HTPC
+125. Güç kaynağının (PSU) temel görevi nedir?
+A) CPU komutlarını çözmek
+B) Görüntüyü optik olarak algılamak
+C) Verileri ağ üzerinden yönlendirmek
+D) Donanımlara gerekli doğru akım gerilimlerini sağlamak
+Doğru cevap: D) Donanımlara gerekli doğru akım gerilimlerini sağlamak
+126. Bilgisayar güç kaynağı şebekeden gelen alternatif akımı genellikle neye dönüştürür?
+A) Optik sinyale
+B) Düşük gerilimli doğru akıma
+C) Daha yüksek frekanslı sese
+D) Manyetik veri paketlerine
+Doğru cevap: B) Düşük gerilimli doğru akıma
+127. Standart 24 pinli ATX güç konektörü hangi bileşene bağlanır?
+A) Monitöre
+B) Klavyeye
+C) Fareye
+D) Anakarta
+Doğru cevap: D) Anakarta
+128. 4+4 pin CPU güç konektörü hangi donanıma enerji sağlanması için kullanılır?
+A) Ses kartının mikrofon girişine
+B) SATA veri yoluna
+C) İşlemci güç devresine
+D) VGA monitörüne
+Doğru cevap: C) İşlemci güç devresine
+129. PCIe güç konektörü hangi bileşenin ek güç gereksinimi için kullanılır?
+A) Harici ekran kartı
+B) RAM modülü
+C) CMOS pili
+D) USB klavye
+Doğru cevap: A) Harici ekran kartı
+130. UPS cihazının temel kullanım amacı nedir?
+A) Ekran kartının renk derinliğini artırmak
+B) Diskin dosya sistemini değiştirmek
+C) Klavye harflerini yeniden dizmek
+D) Elektrik kesintisinde geçici güç sağlamak
+Doğru cevap: D) Elektrik kesintisinde geçici güç sağlamak
+131. Standby (offline) UPS normal şebeke koşullarında yükü genellikle nasıl besler?
+A) USB portundan
+B) Yalnızca güneş enerjisinden
+C) Şebeke üzerinden doğrudan
+D) Aküden sürekli çift dönüşümle
+Doğru cevap: C) Şebeke üzerinden doğrudan
+132. Line-interactive UPS'in ayırt edici işlevi nedir?
+A) Her durumda jeneratör kullanması
+B) Verileri otomatik yedeklemesi
+C) Şebeke gerilimindeki bazı dalgalanmaları düzenleyebilmesi
+D) Kablolu ağ trafiğini yönetmesi
+Doğru cevap: C) Şebeke gerilimindeki bazı dalgalanmaları düzenleyebilmesi
+133. Online UPS'in ayırt edici özelliği nedir?
+A) İnverterin normal çalışma sırasında sürekli aktif olması
+B) Klavye üzerinden çalışması
+C) Sadece bilgisayardan veri alması
+D) Elektrik kesintisinde hiç enerji sağlayamaması
+Doğru cevap: A) İnverterin normal çalışma sırasında sürekli aktif olması
+134. USB'nin açılımı hangisidir?
+A) Unified System Board
+B) User Signal Bridge
+C) Universal Storage Battery
+D) Universal Serial Bus
+Doğru cevap: D) Universal Serial Bus
+135. USB'deki tak-çalıştır özelliği neyi ifade eder?
+A) Uyumlu cihazın bağlandığında sistemce tanınabilmesini
+B) Bağlantı hızının her zaman en yüksek olması
+C) Her aygıtın sürücüsüz ve koşulsuz çalışmasını
+D) Tüm aygıtların aynı güç değerini kullanmasını
+Doğru cevap: A) Uyumlu cihazın bağlandığında sistemce tanınabilmesini
+136. USB 2.0 High-Speed standardının teorik azami veri aktarım hızı nedir?
+A) 12 Mbit/s
+B) 480 Mbit/s
+C) 100 Mbit/s
+D) 5 Gbit/s
+Doğru cevap: B) 480 Mbit/s
+137. Kasa fanlarının temel amacı nedir?
+A) RAM'in kapasitesini artırmak
+B) Anakartın boyutunu değiştirmek
+C) Kasa içindeki sıcak havanın uzaklaştırılmasına yardımcı olmak
+D) Depolama verilerini sıkıştırmak
+Doğru cevap: C) Kasa içindeki sıcak havanın uzaklaştırılmasına yardımcı olmak
+138. İşlemci soketindeki çentik ve yön işaretlerinin amacı nedir?
+A) Fan hızını belirlemek
+B) İşlemcinin doğru yönde yerleştirilmesini sağlamak
+C) BIOS parolasını sıfırlamak
+D) İşlemci çekirdeklerini artırmak
+Doğru cevap: B) İşlemcinin doğru yönde yerleştirilmesini sağlamak
+139. Ekran kartının temel görevi nedir?
+A) Klavye matrisini taramak
+B) Mikrofon sinyalini kaydetmek
+C) Görüntü verisini işleyip ekran çıkışına göndermek
+D) Sabit diskin dönüşünü sağlamak
+Doğru cevap: C) Görüntü verisini işleyip ekran çıkışına göndermek
+140. Onboard ekran kartı neyi ifade eder?
+A) Sadece VGA kablosunu
+B) Sisteme entegre grafik birimini
+C) Ayrı bir güç kaynağını
+D) USB üzerinden çalışan harici depolamayı
+Doğru cevap: B) Sisteme entegre grafik birimini
+141. GPU'nun temel işlevi nedir?
+A) Ses dalgalarını algılamak
+B) Ethernet adresi dağıtmak
+C) Grafik hesaplamalarını ve görüntü işleme görevlerini yürütmek
+D) İşlemciyi soğutmak
+Doğru cevap: C) Grafik hesaplamalarını ve görüntü işleme görevlerini yürütmek
+142. Video RAM hangi amaçla kullanılır?
+A) Yazıcı şeridini yönetmek
+B) Klavye düzenini depolamak
+C) Şebeke gerilimini düşürmek
+D) Grafik işleme için gerekli verileri ve görüntüleri tutmak
+Doğru cevap: D) Grafik işleme için gerekli verileri ve görüntüleri tutmak
+143. RAMDAC hangi dönüşümü gerçekleştirir?
+A) Elektrik enerjisini mekanik enerjiye dönüştürür
+B) IP adresini MAC adresine dönüştürür
+C) Dijital görüntü verisini analog sinyale dönüştürür
+D) Analog sesi dijital dosyaya dönüştürür
+Doğru cevap: C) Dijital görüntü verisini analog sinyale dönüştürür
+144. SLI teknolojisinin amacı nedir?
+A) İki klavyeyi kablosuz bağlamak
+B) Uyumlu birden fazla grafik kartını birlikte çalıştırmak
+C) Sabit diskteki dosyaları birleştirmek
+D) İşlemcinin RAM yuvasını büyütmek
+Doğru cevap: B) Uyumlu birden fazla grafik kartını birlikte çalıştırmak
+145. Z-buffering tekniği üç boyutlu görüntü işlemede hangi işlevi görür?
+A) Nesnelerin derinliğini ve görünürlük sırasını belirlemek
+B) Klavye tuşlarını tanımlamak
+C) Sesin frekansını ölçmek
+D) Sabit disk kapasitesini hesaplamak
+Doğru cevap: A) Nesnelerin derinliğini ve görünürlük sırasını belirlemek
+146. Grafik API'lerinin (örneğin OpenGL) görevi nedir?
+A) Verileri manyetik plakaya yazmak
+B) Kasa fanını fiziksel olarak döndürmek
+C) Yazılımın grafik donanımının işlevlerinden yararlanmasını sağlamak
+D) Akü voltajını düzenlemek
+Doğru cevap: C) Yazılımın grafik donanımının işlevlerinden yararlanmasını sağlamak
+147. VGA bağlantısı hangi tür video sinyali taşır?
+A) Kablosuz
+B) Yalnızca dijital
+C) Optik
+D) Analog
+Doğru cevap: D) Analog
+148. DVI standardında hem analog hem dijital görüntüyü destekleyen tür hangisidir?
+A) DVI-I
+B) HDMI
+C) DVI-D
+D) DisplayPort
+Doğru cevap: A) DVI-I
+149. HDMI bağlantısının önemli bir özelliği nedir?
+A) Sadece analog ses taşıması
+B) Dijital görüntü ve sesi aynı bağlantı üzerinden taşıyabilmesi
+C) Ethernet kablosunu test etmesi
+D) Yalnızca sabit diskleri bağlaması
+Doğru cevap: B) Dijital görüntü ve sesi aynı bağlantı üzerinden taşıyabilmesi
+150. DisplayPort hangi amaç için geliştirilmiştir?
+A) Analog mikrofon portu
+B) Sayısal görüntü arayüzü
+C) İşlemci güç girişi
+D) RAM genişletme yuvası
+Doğru cevap: B) Sayısal görüntü arayüzü
+151. 1920×1080 çözünürlüklü ekranda toplam kaç piksel bulunur?
+A) 4.147.200
+B) 1.080.000
+C) 2.073.600
+D) 192.000
+Doğru cevap: C) 2.073.600
+152. Monitör boyutu inç cinsinden nasıl ölçülür?
+A) Ekranın yalnızca genişliği ile
+B) Monitörün ağırlığı ile
+C) Piksel sayısı ile
+D) Ekranın köşegen uzunluğu ile
+Doğru cevap: D) Ekranın köşegen uzunluğu ile
+153. Dot pitch parametresi neyi ifade eder?
+A) Panelin watt cinsinden gücünü
+B) Ekrandaki görüntü noktaları arasındaki mesafeyi
+C) Bağlayıcının pin sayısını
+D) Ekranın en-boy oranını
+Doğru cevap: B) Ekrandaki görüntü noktaları arasındaki mesafeyi
+154. 1920×1080 çözünürlüğün en-boy oranı nedir?
+A) 21:9
+B) 4:3
+C) 1:1
+D) 16:9
+Doğru cevap: D) 16:9
+155. 75 Hz yenileme hızına sahip ekran saniyede teorik olarak kaç kez yenilenir?
+A) 75
+B) 25
+C) 150
+D) 750
+Doğru cevap: A) 75
+156. 24 bit renk derinliği teorik olarak kaç farklı renk kodlayabilir?
+A) 1.024
+B) 65.536
+C) 16.777.216
+D) 256
+Doğru cevap: C) 16.777.216
+157. Monitörde tepki süresi hangi birimle ifade edilir?
+A) Watt
+B) Bayt
+C) İnç
+D) Milisaniye
+Doğru cevap: D) Milisaniye
+158. Monitör parlaklığını ifade etmek için hangi birim kullanılır?
+A) Hertz
+B) RPM
+C) Ohm
+D) Nit (cd/m²)
+Doğru cevap: D) Nit (cd/m²)
+159. Ekranın en parlak beyazı ile en koyu siyahı arasındaki parlaklık oranına ne ad verilir?
+A) Kontrast oranı
+B) Renk derinliği
+C) Tepki süresi
+D) Piksel aralığı
+Doğru cevap: A) Kontrast oranı
+160. CRT monitörlerde görüntünün oluşmasını sağlayan temel yapı hangisidir?
+A) Sıvı kristal panel
+B) Katot ışın tüpü
+C) NAND bellek
+D) Manyetik okuma kafası
+Doğru cevap: B) Katot ışın tüpü
+161. LCD monitörlerde görüntünün oluşturulmasında hangi teknoloji kullanılır?
+A) Manyetik plaka dönüşü
+B) Sıvı kristallerin ışığı kontrol etmesi
+C) Isıl mürekkep püskürtme
+D) Mekanik tuş hareketi
+Doğru cevap: B) Sıvı kristallerin ışığı kontrol etmesi
+162. Plazma monitörlerde ışık oluşumu hangi olaya dayanır?
+A) Hoparlör bobininin titreşmesine
+B) LCD kristallerinin dönmesine
+C) Gaz hücrelerinin elektriksel olarak uyarılmasına
+D) Sabit disk plakalarının mıknatıslanmasına
+Doğru cevap: C) Gaz hücrelerinin elektriksel olarak uyarılmasına
+163. Web kameralarında görüntüyü elektriksel sinyale dönüştüren yaygın sensörler hangileridir?
+A) RAM ve ROM
+B) VGA ve HDMI
+C) SATA ve SAS
+D) CCD ve CMOS
+Doğru cevap: D) CCD ve CMOS
+164. Hoparlörün temel işlevi nedir?
+A) Elektriksel ses sinyalini akustik titreşimlere dönüştürmek
+B) Ses dalgasını elektrik sinyaline dönüştürmek
+C) Görüntüyü dijitalleştirmek
+D) Veriyi manyetik yüzeye yazmak
+Doğru cevap: A) Elektriksel ses sinyalini akustik titreşimlere dönüştürmek
+165. Elektrodinamik hoparlörlerde hareketi sağlayan temel etkileşim nedir?
+A) Lazer ışınının tonerle etkileşimi
+B) Kızılötesi sensörün ışık alması
+C) Akım taşıyan bobin ile manyetik alanın etkileşimi
+D) RAM hücrelerinin şarjı
+Doğru cevap: C) Akım taşıyan bobin ile manyetik alanın etkileşimi
+166. Hoparlörde diyafram hangi görevi yerine getirir?
+A) İşlemcinin sıcaklığını ölçmek
+B) Dijital ses dosyasını depolamak
+C) Titreşerek havada ses dalgaları oluşturmak
+D) Kablo sinyalini şifrelemek
+Doğru cevap: C) Titreşerek havada ses dalgaları oluşturmak
+167. Mikrofonun temel işlevi nedir?
+A) Kalıcı veri depolamak
+B) Elektriksel ses sinyalini akustik sese dönüştürmek
+C) Ses dalgalarını elektriksel sinyale dönüştürmek
+D) Görüntüyü monitöre iletmek
+Doğru cevap: C) Ses dalgalarını elektriksel sinyale dönüştürmek
+168. Bilgisayardaki mikrofon hangi donanım kategorisindedir?
+A) Girdi birimi
+B) Güç birimi
+C) Çıktı birimi
+D) Depolama birimi
+Doğru cevap: A) Girdi birimi
+169. Ses kartındaki ADC hangi dönüşümü yapar?
+A) Analog sesi dijital veriye dönüştürür
+B) SATA verisini USB'ye dönüştürür
+C) Dijital sesi analog sinyale dönüştürür
+D) Analog görüntüyü optik sinyale dönüştürür
+Doğru cevap: A) Analog sesi dijital veriye dönüştürür
+170. Ses kartındaki DAC'ın temel işlevi nedir?
+A) Analog sesi dijital veriye dönüştürmek
+B) Ekranın piksel sayısını artırmak
+C) Verileri SSD üzerinde depolamak
+D) Dijital ses verisini analog sinyale dönüştürmek
+Doğru cevap: D) Dijital ses verisini analog sinyale dönüştürmek
+171. Ses kartının DSP birimi hangi işleve sahiptir?
+A) Ekran çözünürlüğünü belirlemek
+B) Anakartın güç gerilimini dönüştürmek
+C) Dijital ses sinyallerini işlemek
+D) Sabit diskin motorunu kontrol etmek
+Doğru cevap: C) Dijital ses sinyallerini işlemek
+172. Ses kartında Line Out bağlantısı hangi amaçla kullanılır?
+A) Klavye tuşlarını algılamak
+B) Ses sinyalini harici ses sistemine iletmek
+C) Monitöre video göndermek
+D) Mikrofondan ses almak
+Doğru cevap: B) Ses sinyalini harici ses sistemine iletmek
+173. Ses kartında Mic In bağlantısı hangi çevre birimi içindir?
+A) Monitör
+B) Hoparlör
+C) Yazıcı
+D) Mikrofon
+Doğru cevap: D) Mikrofon
+174. Kaliteli bir hoparlörde düşük ses bozulması neyi ifade eder?
+A) Elektrik tüketiminin sıfıra inmesini
+B) Sadece düşük frekansların yok edilmesini
+C) Sesin her zaman daha yüksek olmasını
+D) Sesin aslına daha sadık biçimde üretilmesini
+Doğru cevap: D) Sesin aslına daha sadık biçimde üretilmesini
+175. Koaksiyel Ethernet kablosunda kullanılan geleneksel konektör hangisidir?
+A) HDMI
+B) BNC
+C) PS/2
+D) RJ45
+Doğru cevap: B) BNC
+176. 10BASE2 koaksiyel Ethernet bağlantısının azami segment uzunluğu kaç metredir?
+A) 185
+B) 1000
+C) 100
+D) 500
+Doğru cevap: A) 185
+177. UTP kablosu hangi yapıya sahiptir?
+A) Tek optik cam lif
+B) Ekransız bükümlü tel çiftleri
+C) Manyetik disk plakaları
+D) Tek katmanlı düz yassı kablo
+Doğru cevap: B) Ekransız bükümlü tel çiftleri
+178. Bükümlü çift Ethernet kablolarında yaygın kullanılan konektör hangisidir?
+A) RJ45
+B) DVI
+C) VGA
+D) BNC
+Doğru cevap: A) RJ45
+179. 10BASE-T ve 100BASE-T bakır Ethernet bağlantılarında yaygın maksimum kanal uzunluğu nedir?
+A) 2 kilometre
+B) 185 metre
+C) 500 metre
+D) 100 metre
+Doğru cevap: D) 100 metre
+180. Fiber optik kablolar veriyi hangi biçimde iletir?
+A) Işık sinyalleriyle
+B) Manyetik titreşimlerle
+C) Mekanik basınçla
+D) Ses dalgalarıyla
+Doğru cevap: A) Işık sinyalleriyle
+181. MAC adresini kullanarak çerçeveyi uygun porta ileten ağ aygıtı hangisidir?
+A) Hub
+B) Switch
+C) Modem
+D) Repeater
+Doğru cevap: B) Switch
+182. Zayıflamış dijital ağ sinyalini yeniden oluşturan aygıt hangisidir?
+A) Repeater
+B) Yazıcı
+C) Router
+D) Tarayıcı
+Doğru cevap: A) Repeater
+183. Farklı IP ağları arasında paket yönlendiren donanım hangisidir?
+A) Bridge
+B) Klavye
+C) Hub
+D) Router
+Doğru cevap: D) Router
+184. Farklı iletişim protokolleri arasında dönüşüm sağlayabilen ağ bileşeni hangisidir?
+A) UTP konektörü
+B) Hub
+C) Repeater
+D) Gateway
+Doğru cevap: D) Gateway
+185. Nokta vuruşlu yazıcılarda kâğıda baskı nasıl oluşturulur?
+A) İğnelerin mürekkepli şeride vurmasıyla
+B) Manyetik diskin dönmesiyle
+C) Lazer ışığının sıvı mürekkebi ısıtmasıyla
+D) LCD panelin şeffaflaşmasıyla
+Doğru cevap: A) İğnelerin mürekkepli şeride vurmasıyla
+186. Nokta vuruşlu yazıcılarda yazıcı kafasını yatay yönde hareket ettiren parça hangisidir?
+A) Görüntü işlemcisi
+B) Toner kutusu
+C) Tarayıcı sensörü
+D) Adım motoru
+Doğru cevap: D) Adım motoru
+187. Karbon kopyalı çok nüshalı formların basımında hangi yazıcı türü özellikle uygundur?
+A) Mürekkep püskürtmeli
+B) Lazer
+C) Termal mürekkepsiz fotoğraf yazıcısı
+D) Nokta vuruşlu
+Doğru cevap: D) Nokta vuruşlu
+188. Mürekkep püskürtmeli yazıcıların baskı malzemesi nedir?
+A) Mürekkepli şerit
+B) Sıvı mürekkep
+C) Kuru toner
+D) Manyetik bant
+Doğru cevap: B) Sıvı mürekkep
+189. Thermal Bubble Jet yöntemi mürekkep damlasını nasıl dışarı çıkarır?
+A) İğnenin şeride mekanik vuruşuyla
+B) Optik görüntünün dijitalleştirilmesiyle
+C) Isı ile oluşturulan kabarcığın basıncıyla
+D) Lazerin tambura toner aktarmasıyla
+Doğru cevap: C) Isı ile oluşturulan kabarcığın basıncıyla
+190. Piezoelektrik mürekkep püskürtmede kristalin şekil değiştirmesi nasıl sağlanır?
+A) Mürekkep şeridi döndürülerek
+B) Toner lazerle eritilerek
+C) Kâğıt elle hareket ettirilerek
+D) Elektrik gerilimi uygulanarak
+Doğru cevap: D) Elektrik gerilimi uygulanarak
+191. Lazer yazıcılarda kullanılan baskı malzemesi hangisidir?
+A) Karbon şeridi
+B) Toner
+C) Manyetik bant
+D) Sıvı mürekkep
+Doğru cevap: B) Toner
+192. Lazer yazıcıda elektrostatik görüntünün oluşturulduğu bileşen hangisidir?
+A) Tambur (drum)
+B) CCD sensörü
+C) Adım motoru
+D) Optik fare okuyucusu
+Doğru cevap: A) Tambur (drum)
+193. Lazer yazıcıda fuser ünitesinin temel işlevi nedir?
+A) Kâğıdı optik olarak taramak
+B) Sıvı mürekkebi kartuşa geri çekmek
+C) İğneleri mürekkepli şeride vurdurmak
+D) Toneri ısı ve basınçla kâğıda sabitlemek
+Doğru cevap: D) Toneri ısı ve basınçla kâğıda sabitlemek
+194. Tarayıcı hangi tür bilgisayar donanımıdır?
+A) Girdi birimi
+B) Depolama denetleyicisi
+C) Güç kaynağı
+D) Çıktı birimi
+Doğru cevap: A) Girdi birimi
+195. Düzyataklı (flatbed) tarayıcının ayırt edici özelliği nedir?
+A) Tüm verinin manyetik plağa yazılması
+B) Belgenin cam yüzeye düz yerleştirilerek taranması
+C) Sadece ses kaydı yapabilmesi
+D) Belgenin toner kullanılarak basılması
+Doğru cevap: B) Belgenin cam yüzeye düz yerleştirilerek taranması
+196. Tarayıcıların CIS teknolojisinde CIS kısaltması neyi ifade eder?
+A) Color Integrated Storage
+B) Computer Interface Standard
+C) Central Input System
+D) Contact Image Sensor
+Doğru cevap: D) Contact Image Sensor
+197. Raspberry Pi temel olarak hangi cihaz türüdür?
+A) Geleneksel sabit disk
+B) Tek kartlı mini bilgisayar
+C) Analog hoparlör
+D) Nokta vuruşlu yazıcı
+Doğru cevap: B) Tek kartlı mini bilgisayar
+198. Raspberry Pi üzerindeki GPIO pinlerinin amacı nedir?
+A) Sensörler ve diğer elektronik bileşenlerle giriş-çıkış iletişimi
+B) Tüm görüntüyü mekanik olarak oluşturmak
+C) Sabit diskin motorunu doğrudan döndürmek
+D) Klavye harflerini değiştirmek
+Doğru cevap: A) Sensörler ve diğer elektronik bileşenlerle giriş-çıkış iletişimi
+199. Raspberry Pi sistemlerinde işletim sisteminin depolanması için yaygın olarak kullanılan ortam hangisidir?
+A) SD/microSD kart
+B) CRT tüpü
+C) Mürekkepli şerit
+D) VGA konektörü
+Doğru cevap: A) SD/microSD kart
+200. Raspberry Pi'de monitör veya televizyona dijital görüntü aktarmak için hangi bağlantı kullanılabilir?
+A) Mikrofon girişi
+B) SATA güç konektörü
+C) HDMI
+D) PS/2
+Doğru cevap: C) HDMI
