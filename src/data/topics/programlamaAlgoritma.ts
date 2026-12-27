@@ -8,37 +8,23 @@ import type {
 } from '../../types/study';
 import { deduplicateExactQuestions } from '../../utils/deduplicateQuestions';
 
-const algoSubtopics: SubtopicDefinition[] = [
-  {
-    id: 'algo-vize',
-    title: '1. Vize Tekrarı (Vize Hocam)',
-    startNumber: 1,
-    endNumber: 48,
-  },
-  {
-    id: 'algo-flowchart',
-    title: 'Akış Şeması (Flowchart) Şekilleri',
-    startNumber: 49,
-    endNumber: 62,
-  },
-  {
-    id: 'algo-final-teorik',
-    title: 'Final — Teorik Python Soruları',
-    startNumber: 63,
-    endNumber: 92,
-  },
-  {
-    id: 'algo-final-uygulama',
-    title: 'Final — Uygulamalı Kod Çıktısı Soruları',
-    startNumber: 93,
-    endNumber: 152,
-  },
-  {
-    id: 'algo-ipynb',
-    title: 'Uygulamalı Defter Ek Soruları',
-    startNumber: 153,
-    endNumber: 158,
-  },
+interface SubtopicMeta {
+  id: string;
+  title: string;
+}
+
+const algoVizeSubtopicDefs: SubtopicMeta[] = [
+  { id: 'algo-vize-not1', title: '1. Vize — Not 1 (Vize Hocam)' },
+  { id: 'algo-vize-not2', title: '1. Vize — Not 2 (Vize Hocam)' },
+  { id: 'algo-vize-not3', title: '1. Vize — Not 3 (Vize Hocam)' },
+  { id: 'algo-vize-not4', title: '1. Vize — Not 4 (Vize Hocam)' },
+];
+
+const algoFinalSubtopicDefs: SubtopicMeta[] = [
+  { id: 'algo-flowchart', title: 'Akış Şeması (Flowchart) Şekilleri' },
+  { id: 'algo-final-teorik', title: 'Final — Teorik Python Soruları' },
+  { id: 'algo-final-uygulama', title: 'Final — Uygulamalı Kod Çıktısı Soruları' },
+  { id: 'algo-ipynb', title: 'Uygulamalı Defter Ek Soruları' },
 ];
 
 const algoReferenceSchemas: ReferenceSchema[] = [
@@ -5633,44 +5619,132 @@ const RAW_ALGO_QUESTIONS: RawAlgoQuestion[] = [
   }
 ];
 
-const algoSubtopicTitleById = new Map(
-  algoSubtopics.map((subtopic) => [subtopic.id, subtopic.title])
+const algoVizeSubtopicTitleById = new Map(
+  algoVizeSubtopicDefs.map((subtopic) => [subtopic.id, subtopic.title])
 );
 
-const rawAlgoQuestions: StudyQuestion[] = RAW_ALGO_QUESTIONS.map((q) => ({
-  id: `algo-q${q.number}`,
-  number: q.number,
-  type: q.type,
-  text: q.text,
-  ...(q.codeSnippet ? { codeSnippet: q.codeSnippet } : {}),
-  ...(q.flowchartShape ? { flowchartShape: q.flowchartShape } : {}),
-  ...(q.hint ? { hint: q.hint } : {}),
-  ...(q.openTaskLabel ? { openTaskLabel: q.openTaskLabel } : {}),
-  ...(q.openPlaceholder ? { openPlaceholder: q.openPlaceholder } : {}),
-  options: q.options.map(([key, text]) => ({ key, text })),
-  ...(q.correctKey ? { correctKey: q.correctKey } : {}),
-  ...(q.explanation ? { explanation: q.explanation } : {}),
-  ...(q.modelAnswer !== undefined ? { modelAnswer: q.modelAnswer } : {}),
-  ...(q.modelAnswerIsCode !== undefined ? { modelAnswerIsCode: q.modelAnswerIsCode } : {}),
-  subtopicId: q.subtopicId,
-  subtopicTitle: algoSubtopicTitleById.get(q.subtopicId) ?? 'Programlama ve Algoritma',
+const algoFinalSubtopicTitleById = new Map(
+  algoFinalSubtopicDefs.map((subtopic) => [subtopic.id, subtopic.title])
+);
+
+function resolveVizeSubtopicId(text: string): string {
+  const match = text.match(/^\(Not\s*([1-4])\)/i);
+  return match ? `algo-vize-not${match[1]}` : 'algo-vize-not1';
+}
+
+function buildSubtopicsWithRanges(
+  defs: SubtopicMeta[],
+  questions: StudyQuestion[]
+): SubtopicDefinition[] {
+  return defs.reduce<SubtopicDefinition[]>((acc, def) => {
+    const matching = questions.filter((q) => q.subtopicId === def.id);
+    if (matching.length === 0) return acc;
+    const numbers = matching.map((q) => q.number);
+    acc.push({
+      id: def.id,
+      title: def.title,
+      startNumber: Math.min(...numbers),
+      endNumber: Math.max(...numbers),
+    });
+    return acc;
+  }, []);
+}
+
+function mapRawAlgoQuestion(
+  q: RawAlgoQuestion,
+  subtopicId: string,
+  subtopicTitle: string,
+  idPrefix: string
+): StudyQuestion {
+  return {
+    id: `${idPrefix}-q${q.number}`,
+    number: q.number,
+    type: q.type,
+    text: q.text,
+    ...(q.codeSnippet ? { codeSnippet: q.codeSnippet } : {}),
+    ...(q.flowchartShape ? { flowchartShape: q.flowchartShape } : {}),
+    ...(q.hint ? { hint: q.hint } : {}),
+    ...(q.openTaskLabel ? { openTaskLabel: q.openTaskLabel } : {}),
+    ...(q.openPlaceholder ? { openPlaceholder: q.openPlaceholder } : {}),
+    options: q.options.map(([key, text]) => ({ key, text })),
+    ...(q.correctKey ? { correctKey: q.correctKey } : {}),
+    ...(q.explanation ? { explanation: q.explanation } : {}),
+    ...(q.modelAnswer !== undefined ? { modelAnswer: q.modelAnswer } : {}),
+    ...(q.modelAnswerIsCode !== undefined ? { modelAnswerIsCode: q.modelAnswerIsCode } : {}),
+    subtopicId,
+    subtopicTitle,
+  };
+}
+
+const rawAlgoVizeQuestions: StudyQuestion[] = RAW_ALGO_QUESTIONS.filter(
+  (q) => q.subtopicId === 'algo-vize'
+).map((q) => {
+  const subtopicId = resolveVizeSubtopicId(q.text);
+  const subtopicTitle =
+    algoVizeSubtopicTitleById.get(subtopicId) ?? '1. Vize (Vize Hocam)';
+  return mapRawAlgoQuestion(q, subtopicId, subtopicTitle, 'algo-vize');
+});
+
+const { questions: dedupedVizeQuestions, report: algoVizeDedupReport } =
+  deduplicateExactQuestions(rawAlgoVizeQuestions);
+
+const algoVizeQuestions: StudyQuestion[] = dedupedVizeQuestions.map((q) => ({
+  ...q,
+  id: `algo-vize-q${q.number}`,
 }));
 
-const { questions: algoQuestions, report: algoDedupReport } =
-  deduplicateExactQuestions(rawAlgoQuestions);
+const algoVizeSubtopics = buildSubtopicsWithRanges(
+  algoVizeSubtopicDefs,
+  algoVizeQuestions
+);
 
-export const programlamaAlgoritmaTopic: StudyTopic = {
-  id: 'programlama-ve-algoritma',
-  title: 'Programlama ve Algoritma',
-  subtitle: '1. Vize + Akış Şeması + Final Soru Bankası (158 Soru)',
+const rawAlgoFinalQuestions: StudyQuestion[] = RAW_ALGO_QUESTIONS.filter(
+  (q) => q.subtopicId !== 'algo-vize'
+).map((q) => {
+  const subtopicTitle =
+    algoFinalSubtopicTitleById.get(q.subtopicId) ?? 'Programlama ve Algoritma — Final';
+  return mapRawAlgoQuestion(q, q.subtopicId, subtopicTitle, 'algo-final');
+});
+
+const { questions: dedupedFinalQuestions, report: algoFinalDedupReport } =
+  deduplicateExactQuestions(rawAlgoFinalQuestions);
+
+const algoFinalQuestions: StudyQuestion[] = dedupedFinalQuestions.map((q) => ({
+  ...q,
+  id: `algo-final-q${q.number}`,
+}));
+
+const algoFinalSubtopics = buildSubtopicsWithRanges(
+  algoFinalSubtopicDefs,
+  algoFinalQuestions
+);
+
+export const programlamaAlgoritmaVizeTopic: StudyTopic = {
+  id: 'programlama-ve-algoritma-vize',
+  title: 'Programlama ve Algoritma — 1. Vize',
+  subtitle: `Vize Hocam 1. Vize Soru Bankası (${algoVizeQuestions.length} Soru)`,
   description:
-    'Vize Hocam temel algoritma soruları, 11 akış şeması sembolü, Python teorik ve uygulamalı final soruları ile etkileşimli defter alıştırmaları.',
+    'Vize Hocam 1. vize çalışma soruları (Not 1–4): algoritma temelleri, veri ve bellek kavramları, akış mantığı ve temel programlama.',
+  createdAt: '2026-12-27',
+  referenceTitle: 'Algoritma ve Akış Şeması Özeti',
+  referenceShortLabel: 'Özet',
+  referenceSchemas: algoReferenceSchemas,
+  deduplicationReport: algoVizeDedupReport,
+  subtopics: algoVizeSubtopics,
+  questions: algoVizeQuestions,
+};
+
+export const programlamaAlgoritmaFinalTopic: StudyTopic = {
+  id: 'programlama-ve-algoritma-final',
+  title: 'Programlama ve Algoritma — Final',
+  subtitle: `Akış Şeması + Final Soru Bankası (${algoFinalQuestions.length} Soru)`,
+  description:
+    '11 akış şeması sembolü, Python teorik ve uygulamalı final soruları ile etkileşimli defter alıştırmaları.',
   createdAt: '2026-12-27',
   referenceTitle: 'Python ve Akış Şeması Özeti',
   referenceShortLabel: 'Özet',
   referenceSchemas: algoReferenceSchemas,
-  deduplicationReport: algoDedupReport,
-  examMixRules: [{ subtopicId: 'algo-vize', ratio: 0.25, min: 3 }],
-  subtopics: algoSubtopics,
-  questions: algoQuestions,
+  deduplicationReport: algoFinalDedupReport,
+  subtopics: algoFinalSubtopics,
+  questions: algoFinalQuestions,
 };
