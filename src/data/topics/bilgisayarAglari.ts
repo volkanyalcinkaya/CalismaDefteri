@@ -9,34 +9,28 @@ import { deduplicateExactQuestions } from '../../utils/deduplicateQuestions';
 
 const baSubtopics: SubtopicDefinition[] = [
   {
-    id: 'ba-vize',
-    title: 'Bölüm 1: Vize Çalışma Soruları (OSI, Topoloji, Kablo, Ağ Cihazları)',
-    startNumber: 1,
-    endNumber: 41,
-  },
-  {
     id: 'ba-tcpip',
-    title: 'Bölüm 2: TCP/IP Katmanları, Protokoller ve Ağ Komutları',
-    startNumber: 42,
-    endNumber: 51,
+    title: 'Bölüm 1: TCP/IP Katmanları, Protokoller ve Ağ Komutları',
+    startNumber: 1,
+    endNumber: 10,
   },
   {
     id: 'ba-ipv4-ipv6',
-    title: 'Bölüm 3: IPv4 Başlık Yapısı, Adres Türleri ve IPv6',
-    startNumber: 52,
-    endNumber: 60,
+    title: 'Bölüm 2: IPv4 Başlık Yapısı, Adres Türleri ve IPv6',
+    startNumber: 11,
+    endNumber: 19,
   },
   {
     id: 'ba-subnetting',
-    title: 'Bölüm 4: Alt Ağlara Bölme (IP Subnetting ve CIDR)',
-    startNumber: 61,
-    endNumber: 70,
+    title: 'Bölüm 3: Alt Ağlara Bölme (IP Subnetting ve CIDR)',
+    startNumber: 20,
+    endNumber: 29,
   },
   {
     id: 'ba-ip-acik-uclu',
-    title: 'Bölüm 5: IP Adresleme ve Alt Ağ Uygulamaları (Açık Uçlu)',
-    startNumber: 71,
-    endNumber: 91,
+    title: 'Bölüm 4: IP Adresleme ve Alt Ağ Uygulamaları (Açık Uçlu)',
+    startNumber: 30,
+    endNumber: 50,
   },
 ];
 
@@ -91,601 +85,9 @@ type RawBaTuple = [
 ];
 
 const RAW_BA_QUESTIONS: RawBaTuple[] = [
-  // --- BÖLÜM 1: VİZE ÇALIŞMA SORULARI (1–41) ---
+  // --- BÖLÜM 1: TCP/IP KATMANLARI, PROTOKOLLER VE AĞ KOMUTLARI (1–10) ---
   [
     1,
-    'ba-vize',
-    'OSI modelindeki hangi katmanda, üst katmandan gelen bilgiler paketlere bölünür.',
-    [
-      ['A', 'İletim'],
-      ['B', 'Sunu'],
-      ['C', 'Ağ'],
-      ['D', 'Veri Bağlantısı'],
-    ],
-    'A',
-    'OSI modelinde üst katmanlardan gelen verileri segment/paketlere bölerek uçtan uca iletimi yöneten katman İletim (Taşıma) katmanıdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 1)',
-  ],
-  [
-    2,
-    'ba-vize',
-    'Yönlendirici (router) hangi OSI katmanında tanımlanmıştır.',
-    [
-      ['A', 'Fiziksel katman'],
-      ['B', 'İletişim katmanı'],
-      ['C', 'Sunum katmanı'],
-      ['D', 'Ağ katmanı'],
-    ],
-    'D',
-    'Yönlendiriciler (router) IP adreslerine bakarak ağlar arası paket yönlendirmesi yaptığından OSI modelinin 3. katmanı olan Ağ katmanında çalışır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 2)',
-  ],
-  [
-    3,
-    'ba-vize',
-    'Ağ (Ethernet) kartı hangi OSI katmanında tanımlanmıştır?',
-    [
-      ['A', 'Sunum katmanı'],
-      ['B', 'Veri bağlantı'],
-      ['C', 'İletişim katmanı'],
-      ['D', 'Ağ katmanı'],
-    ],
-    'B',
-    'Ethernet kartı MAC adresleriyle çerçeveleme yaptığı için OSI modelinin 2. katmanı olan Veri Bağlantı katmanında tanımlanır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 3)',
-  ],
-  [
-    4,
-    'ba-vize',
-    'Aşağıdakilerden hangisi yıldız topolojisinin üstünlüklerinden değildir?',
-    [
-      ['A', 'Ağ istasyonlarını ekleme -çıkarma'],
-      ['B', 'Arıza takibi kolaydır'],
-      ['C', 'Merkezi kontrol'],
-      ['D', 'Yüksek Kurulum maliyeti'],
-    ],
-    'D',
-    'Yıldız topolojisinde her cihaz merkezi düğüme ayrı kabloyla bağlandığı için yüksek kurulum maliyeti bir üstünlük değil dezavantajdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 4)',
-  ],
-  [
-    5,
-    'ba-vize',
-    'Ağ üzerindeki bilgisayarlara ait ethernet kartlarının birbirleriyle iletişim kurdukları 48 bitlik adres aşağıdakilerden hangisidir?',
-    [
-      ['A', 'Ping'],
-      ['B', 'NIC'],
-      ['C', 'MAC'],
-      ['D', 'IPC'],
-    ],
-    'C',
-    'Ethernet kartlarına üretim aşamasında verilen 48 bitlik benzersiz fiziksel donanım adresine MAC (Media Access Control) adresi denir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 5)',
-  ],
-  [
-    6,
-    'ba-vize',
-    'Verileri (dijital bilgileri) elektrik sinyaline çevirerek kabloya gönderen katman aşağıdakilerden hangisidir?',
-    [
-      ['A', 'Veri bağlantı katmanı'],
-      ['B', 'Sunum katmanı'],
-      ['C', 'Uygulama katmanı'],
-      ['D', 'Fiziksel katman'],
-    ],
-    'D',
-    'OSI modelinin 1. katmanı olan Fiziksel katman, dijital bitleri (0 ve 1) elektrik, ışık veya radyo sinyallerine dönüştürerek iletim ortamına aktarır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 6)',
-  ],
-  [
-    7,
-    'ba-vize',
-    'IEEE adlı kuruluşun 802.3 numaralı komisyonu hangi teknolojinin geliştirilmesinden sorumludur?',
-    [
-      ['A', 'Token ring'],
-      ['B', 'Ethernet'],
-      ['C', 'Kablosuz ağlar'],
-      ['D', 'Frame relay'],
-    ],
-    'B',
-    'IEEE 802.3 standardı kablolu Ethernet ağ teknolojisini tanımlar (802.5 Token Ring, 802.11 Kablosuz ağlardır).',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 7)',
-  ],
-  [
-    8,
-    'ba-vize',
-    'Aşağıdakilerden hangisi C sınıfı ip adresi olarak kullanılabilir?',
-    [
-      ['A', '176.124.4.56'],
-      ['B', '192.168.2.154'],
-      ['C', '84.132.45.155'],
-      ['D', '128.10.32.250'],
-    ],
-    'B',
-    'C sınıfı IP adreslerinin ilk okteti 192–223 aralığındadır; 192.168.2.154 bu aralıkta yer alır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 8)',
-  ],
-  [
-    9,
-    'ba-vize',
-    'Aşağıdakilerden hangisi sunucu tabanlı ağın özelliklerinden değildir?',
-    [
-      ['A', 'Sunucu, ağın yöneticisidir'],
-      ['B', 'Sunucu, istemcilerin bilgi taleplerini takip eder, öncelik sırasına koyar'],
-      ['C', 'Sunucu, bilgi akışının yönetiminden sorumludur'],
-      ['D', 'Her bilgisayar istediği bilgi veya servisi alabilir'],
-    ],
-    'D',
-    'Sunucu tabanlı ağlarda erişim hakları ve yetkiler merkezi olarak denetlenir; her bilgisayar yetkisiz biçimde istediği bilgi veya servisi alamaz.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 9)',
-  ],
-  [
-    10,
-    'ba-vize',
-    'Mbps ifadesinin açılımı nedir?',
-    [
-      ['A', 'Million bit piece second'],
-      ['B', 'Million byte Per seconds'],
-      ['C', 'Mega byte Per second'],
-      ['D', 'Mega bits Per second'],
-    ],
-    'D',
-    'Mbps, saniyede aktarılan megabit sayısını gösteren "Mega bits Per second" ifadesinin kısaltmasıdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 10)',
-  ],
-  [
-    11,
-    'ba-vize',
-    'Aşağıdakilerden hangisi topolojilere örnek olamaz?',
-    [
-      ['A', 'Yol topolojisi'],
-      ['B', 'Yıldız topolojisi'],
-      ['C', 'Kablolu topolojisi'],
-      ['D', 'Ağaç topolojisi'],
-      ['E', 'Halka topolojisi'],
-    ],
-    'C',
-    'Yol (Bus), Yıldız (Star), Ağaç (Tree) ve Halka (Ring) temel ağ topolojileridir; "Kablolu topolojisi" diye bir topoloji türü yoktur.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 11)',
-  ],
-  [
-    12,
-    'ba-vize',
-    'Cat 3 tipi UTP kabloda veri hızı aşağıdakilerden hangisidir?',
-    [
-      ['A', '4 Mbps'],
-      ['B', '16 Mbps'],
-      ['C', '20 Mbps'],
-      ['D', '100 Mbps'],
-    ],
-    'B',
-    'Cat 3 tipi UTP kablolar en fazla 16 Mbps (16 MHz bant genişliği) veri iletim hızını destekler.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 12)',
-  ],
-  [
-    13,
-    'ba-vize',
-    '10 Base T standardında kullanılan en düşük veri iletimine sahip UTP kablo aşağıdakilerden hangisidir?',
-    [
-      ['A', 'Cat 1'],
-      ['B', 'Cat 2'],
-      ['C', 'Cat 3'],
-      ['D', 'Cat 5'],
-    ],
-    'C',
-    '10Base-T Ethernet standardı (10 Mbps) için gerekli en düşük UTP kablo kategorisi Cat 3’tür.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 13)',
-  ],
-  [
-    14,
-    'ba-vize',
-    '10 Base T standardında çalışma istasyonu ile hub arasındaki mesafe aşağıdakilerden hangisidir?',
-    [
-      ['A', '125 m'],
-      ['B', '200 m'],
-      ['C', '150 m'],
-      ['D', '100 m'],
-    ],
-    'D',
-    '10Base-T bakır UTP bağlantılarında bir istasyon ile hub/switch arasındaki azami kablo uzunluğu 100 metredir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 14)',
-  ],
-  [
-    15,
-    'ba-vize',
-    'UTP kablolarda aşağıdaki renklerden hangisi kullanılmaz.',
-    [
-      ['A', 'Turuncu'],
-      ['B', 'Siyah'],
-      ['C', 'Yeşil'],
-      ['D', 'Kahverengi'],
-    ],
-    'B',
-    'UTP kablolarda 4 çift renk vardır: Turuncu, Yeşil, Mavi ve Kahverengi (ve bunların beyaz-çizgili eşleri). Siyah renk kullanılmaz.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 15)',
-  ],
-  [
-    16,
-    'ba-vize',
-    'UTP kablolarda kullanılan konnektör aşağıdakilerden hangisidir?',
-    [
-      ['A', 'RJ- 45'],
-      ['B', 'RG - 45'],
-      ['C', 'RJ- 58'],
-      ['D', 'RG – 58'],
-    ],
-    'A',
-    'UTP (bükümlü çift) Ethernet kablolarının ucunda 8 pinli RJ-45 konnektör kullanılır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 16)',
-  ],
-  [
-    17,
-    'ba-vize',
-    'Gigabit ethernet sisteminde hangi kablo standardı kullanılır?',
-    [
-      ['A', 'Cat 3'],
-      ['B', 'Cat 4'],
-      ['C', 'Cat 5'],
-      ['D', 'Cat 6'],
-    ],
-    'D',
-    'Verilen seçenekler içinde Gigabit Ethernet (1000 Mbps) altyapısı için önerilen kablo standardı Cat 6’dır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 17)',
-  ],
-  [
-    18,
-    'ba-vize',
-    'İnternet ile ilgili aşağıdakilerden hangisi yanlıştır?',
-    [
-      ['A', 'Dünyadaki bütün bilgisayarların birbirine bağlandığı bir ağdır.'],
-      ['B', 'Kablolu ya da kablosuz bağlanılabilir.'],
-      ['C', 'Kıtalar birbirlerine kabloyla bağlıdır.'],
-      ['D', 'VPN kullanılacaksak internete gerek yoktur.'],
-      ['E', 'İnternet bağlantısı olan tek bir ağ kablosuyla yüzlerce bilgisayarlık bir ağa internet sağlanabilir.'],
-    ],
-    'D',
-    'VPN (Sanal Özel Ağ) mevcut bir internet bağlantısı üzerinden şifreli tünel kurar; internet bağlantısı olmadan VPN çalışmaz.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 18)',
-  ],
-  [
-    19,
-    'ba-vize',
-    'Aşağıdaki aygıtlardan hangisi ağınızda bir internet bağlantısı olabilmesi için mutlaka olmalıdır?',
-    [
-      ['A', 'ADSL/VDSL modem'],
-      ['B', 'Repeater (tekrarlayıcı)'],
-      ['C', 'Switch (yönlendirici)'],
-      ['D', 'Access point (erişim noktası)'],
-      ['E', 'Bridge (köprü)'],
-    ],
-    'A',
-    'İnternet servis sağlayıcısının hattından gelen sinyali yerel ağa aktarabilmek için modem (ADSL/VDSL modem) zorunludur.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 19)',
-  ],
-  [
-    20,
-    'ba-vize',
-    'Aşağıdakilerden hangisi OSI katmanlarından biri değildir?',
-    [
-      ['A', 'Sunum katmanı'],
-      ['B', 'Oturum katmanı'],
-      ['C', 'Taşıma katmanı'],
-      ['D', 'Fiziksel katman'],
-      ['E', 'İnternet katmanı'],
-    ],
-    'E',
-    'İnternet katmanı 7 katmanlı OSI modelinde değil, 4 katmanlı TCP/IP modelinde yer alır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 20)',
-  ],
-  [
-    21,
-    'ba-vize',
-    'Aşağıdaki aygıtlardan hangisi kablolu bağlantının yapılamadığı ve kablosuz bağlantının güçlendirilmesi gerektiği durumlarda kullanılır?',
-    [
-      ['A', 'Access point (erişim noktası)'],
-      ['B', 'Repeater (tekrarlayıcı)'],
-      ['C', 'ADSL/VDSL modem'],
-      ['D', 'Switch (yönlendirici)'],
-      ['E', 'Gateway (ağ geçidi)'],
-    ],
-    'B',
-    'Repeater (tekrarlayıcı), zayıflayan kablosuz veya kablolu sinyali alıp güçlendirerek kapsama alanını genişletir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 21)',
-  ],
-  [
-    22,
-    'ba-vize',
-    'Aşağıdakilerden hangisi verileri ışık hızıyla ileten kablo türüdür?',
-    [
-      ['A', 'Fiber optik kablolar'],
-      ['B', 'UTP kablolar'],
-      ['C', 'STP kablolar'],
-      ['D', 'Koaksiyel kablolar'],
-      ['E', 'Elektrik kabloları'],
-    ],
-    'A',
-    'Fiber optik kablolar cam veya plastik çekirdek içinden veriyi elektrik yerine ışık sinyalleriyle çok yüksek hızda iletir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 22)',
-  ],
-  [
-    23,
-    'ba-vize',
-    'Aşağıdakilerden hangisi 10100101-00110011-10010011-01111010 adresinin karşılığıdır?',
-    [
-      ['A', '165.255.255.1'],
-      ['B', '135.254.213.25'],
-      ['C', '192.168.1.1'],
-      ['D', '165.51.147.122'],
-      ['E', '123.111.214.214'],
-    ],
-    'D',
-    'İkilikten onluğa: 10100101 = 165, 00110011 = 51, 10010011 = 147, 01111010 = 122 → 165.51.147.122.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 23)',
-  ],
-  [
-    24,
-    'ba-vize',
-    'Aşağıdakilerden hangisi en çok kullanılan IP sınıfıdır?',
-    [
-      ['A', 'A sınıfı'],
-      ['B', 'B sınıfı'],
-      ['C', 'C sınıfı'],
-      ['D', 'D sınıfı'],
-      ['E', 'E sınıfı'],
-    ],
-    'C',
-    'Küçük ve orta ölçekli yerel ağlarda (evler, ofisler, okullar) en yaygın kullanılan IP sınıfı C sınıfıdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 24)',
-  ],
-  [
-    25,
-    'ba-vize',
-    'Aşağıda verilen elle IP vermekle ile ilgili bilgilerden hangisi doğrudur?',
-    [
-      ['A', 'İstediğimiz IP adresini verebiliriz.'],
-      ['B', 'İnternet’e verileri şifreli gönderir.'],
-      ['C', 'Bilgisayarı dışarıdan erişime kapatır.'],
-      ['D', 'İnternet’e daha hızlı bağlanmamızı sağlar.'],
-      ['E', 'Kullanıcı istemediği sürece değişmez.'],
-    ],
-    'E',
-    'Elle (statik) atanan IP adresi sabittir; kullanıcı veya yönetici değiştirmediği sürece değişmez.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 25)',
-  ],
-  [
-    26,
-    'ba-vize',
-    'Aşağıdakilerden hangisi sıfırdan LAN bağlantısı kurmak için gerekli değildir?',
-    [
-      ['A', 'Ağ pensesi'],
-      ['B', 'RJ45 konnektör'],
-      ['C', 'İnternet'],
-      ['D', 'Bilgisayarlara IP verilmesi'],
-      ['E', 'İşletim sistemi'],
-    ],
-    'C',
-    'Yerel alan ağı (LAN) kendi içinde internete bağlı olmadan da kurulabilir; internet bağlantısı LAN kurulumu için şart değildir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 26)',
-  ],
-  [
-    27,
-    'ba-vize',
-    'OSI katmanlarının sıralaması hangi seçenekte doğru olarak verilmiştir?',
-    [
-      ['A', 'Fiziksel-Veri bağı-Ulaşım-Ağ -Oturum-Sunuş-Uygulama'],
-      ['B', 'Fiziksel- Veri bağı- Ağ - Ulaşım- Oturum-Sunuş-Uygulama'],
-      ['C', 'Uygulama- Fiziksel- Sunuş- Oturum- Ulaşım- Ağ - Veri bağı'],
-      ['D', 'Uygulama- Sunum- Oturum- İletim- Ağ - Veri bağı – Fiziksel'],
-    ],
-    'D',
-    'Resmi cevap anahtarına göre yukarıdan aşağıya doğru 7 OSI katmanı: Uygulama (7) – Sunum (6) – Oturum (5) – İletim (4) – Ağ (3) – Veri Bağı (2) – Fiziksel (1).',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 27)',
-  ],
-  [
-    28,
-    'ba-vize',
-    'Bilgisayarın birbirlerine veya ağa bağlanmasını sağlayan kart hangisidir?',
-    [
-      ['A', 'Ethernet kartı'],
-      ['B', 'Ekran kartı'],
-      ['C', 'Ses kartı'],
-      ['D', 'TV kartı'],
-    ],
-    'A',
-    'Bilgisayarların ağ ortamına bağlanıp veri alışverişi yapmasını sağlayan donanım bileşeni Ethernet (NIC) kartıdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 28)',
-  ],
-  [
-    29,
-    'ba-vize',
-    'Aşağıdakilerden hangisi network topolojilerindendir?',
-    [
-      ['A', 'Koaksiyel'],
-      ['B', 'Client'],
-      ['C', 'Hub'],
-      ['D', 'Bus (Doğrusal)'],
-      ['E', 'Node'],
-    ],
-    'D',
-    'Bus (Doğrusal) tüm bilgisayarların tek bir ana hat üzerine bağlandığı klasik ağ topolojisidir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 29)',
-  ],
-  [
-    30,
-    'ba-vize',
-    'Aşağıdakilerden hangisi bilgisayar ağlarının avantajlarından değildir?',
-    [
-      ['A', 'Ortak donanım kullanımı'],
-      ['B', 'Ortak çalışma'],
-      ['C', 'Bireysel çalışma'],
-      ['D', 'Zaman, para kazancı'],
-      ['E', 'Bir veri tabanının değişik bilgisayarlar tarafından kullanımı'],
-    ],
-    'C',
-    'Bilgisayar ağları donanım, dosya, veritabanı paylaşımı ve ortak çalışma sağlar; bireysel çalışma ağların sağladığı bir avantaj değildir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 30)',
-  ],
-  [
-    31,
-    'ba-vize',
-    'Aşağıdakilerden hangisi Star(Yıldız) network sisteminin özelliği değildir?',
-    [
-      ['A', 'Az kablo kullanımı'],
-      ['B', 'Hızlı kurulum'],
-      ['C', 'Kolay genişletilebilirlik'],
-      ['D', 'Arızanın kolay tespiti'],
-    ],
-    'A',
-    'Yıldız topolojisinde her istemci merkeze ayrı kabloyla bağlandığından az değil fazla kablo kullanılır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 31)',
-  ],
-  [
-    32,
-    'ba-vize',
-    'Hub ile ilgili olarak aşağıdakilerden hangisi yanlıştır?',
-    [
-      ['A', 'Tekrarlayıcı görevi görür'],
-      ['B', 'Büyük ağı “alt ağlara” bölerek ağ performansını arttırır.'],
-      ['C', 'Gelen sinyalleri olduğu gibi verir, içeriğe bakmaz.'],
-      ['D', 'Verilerin gerekliliğini kontrol etmez'],
-      ['E', 'Durum ışıkları ile arıza tespiti kolay olur'],
-    ],
-    'B',
-    'Hub fiziksel katmanda çalışan pasif/çok portlu tekrarlayıcıdır; ağı alt ağlara bölmez, tüm portlara yayın yapar.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 32)',
-  ],
-  [
-    33,
-    'ba-vize',
-    '“Network üzerindeki bilgisayarlar Ethernet kartları aracılığıyla birbirleriyle iletişim kurarlar. Ethernet kartları adresleri 48 bitlik kodlardır. Her bir kartın ayrı bir adresi vardır.” Bu adresin ismi denir?',
-    [
-      ['A', 'Ping'],
-      ['B', 'Ethernet'],
-      ['C', 'IPC'],
-      ['D', 'NIC'],
-      ['E', 'MAC'],
-    ],
-    'E',
-    'Ethernet kartlarına ait 48 bitlik benzersiz fiziksel adres MAC adresidir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 33)',
-  ],
-  [
-    34,
-    'ba-vize',
-    'Yerel bir ağda bulunan bilgisayarların birbirleriyle haberleşmesini aşağıdakilerden hangisi sağlar?',
-    [
-      ['A', 'Ethernet kartı'],
-      ['B', 'MAC'],
-      ['C', 'Modem'],
-      ['D', 'Subnet Mask'],
-      ['E', 'ARP'],
-    ],
-    'A',
-    'Yerel ağda bilgisayarların ağ ortamına bağlanıp birbirleriyle haberleşmesini sağlayan temel donanım Ethernet kartıdır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 34)',
-  ],
-  [
-    35,
-    'ba-vize',
-    'Bir bilgisayar ağı çalışmaz durumdaysa ilk olarak aşağıdakilerden hangisine bakmak doğrudur.\nI. İletişim kablolarına bakmak\nII. Yazıcılara bakmak\nIII. Office programına bakmak',
-    [
-      ['A', 'Yalnız I'],
-      ['B', 'I – II'],
-      ['C', 'I – III'],
-      ['D', 'Yalnız III'],
-      ['E', 'II – III'],
-    ],
-    'A',
-    'Ağ arızası tespitinde en alt (fiziksel) katmandan başlanır; ilk olarak iletişim kabloları ve bağlantılar kontrol edilir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 35)',
-  ],
-  [
-    36,
-    'ba-vize',
-    'Maksimum 30 istasyon bağlanan, arıza tespitinin zor olduğu ve bir istasyonun arızalanması durumunda bütün ağın devre dışı kaldığı, sonlandırılmaya ihtiyacı olmayan topoloji hangisidir?',
-    [
-      ['A', 'Yıldız'],
-      ['B', 'Ağaç'],
-      ['C', 'Bus'],
-      ['D', 'Halka'],
-    ],
-    'C',
-    'Vize çalışma sorusu resmi cevap anahtarına göre doğru yanıt C (Bus) seçeneğidir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 36)',
-  ],
-  [
-    37,
-    'ba-vize',
-    'İşletim sistemimizde ağ ayarlarını yapmak için aşağıdaki hangi menü seçeneği kullanılır?',
-    [
-      ['A', 'Denetim Masası – Ağ ve Paylaşım Merkezi'],
-      ['B', 'Denetim Masası – Sistem Ayarları'],
-      ['C', 'Denetim Masası – Ağ Bağlantıları Ayarları'],
-      ['D', 'Denetim Masası – Ağ Yöneticisi'],
-    ],
-    'A',
-    'Windows işletim sisteminde ağ bağdaştırıcısı ve IP ayarlarına Denetim Masası – Ağ ve Paylaşım Merkezi menüsünden ulaşılır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 37)',
-  ],
-  [
-    38,
-    'ba-vize',
-    'Aşağıdakilerden hangisi ADSL modem çeşitlerinden biri değildir?',
-    [
-      ['A', 'USB Modemler'],
-      ['B', 'Kablosuz Modemler'],
-      ['C', 'Dial-Up Modemler'],
-      ['D', 'PCI Modemler'],
-    ],
-    'C',
-    'Dial-Up (çevirmeli ağ) modemler eski tip telefon çevirmeli bağlantı teknolojisidir; ADSL modem çeşidi değildir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 38)',
-  ],
-  [
-    39,
-    'ba-vize',
-    'Telefon hatları üzerinden çok yüksek hızlarda veri alışveriş hızı sunabilen DSL teknolojisi aşağıdakilerden hangisidir?',
-    [
-      ['A', 'ADSL'],
-      ['B', 'ADSL 2'],
-      ['C', '3G'],
-      ['D', 'VDSL'],
-    ],
-    'D',
-    'VDSL (Very-high-bit-rate Digital Subscriber Line), bakır telefon hatları üzerinden ADSL’e göre çok daha yüksek veri hızları sunar.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 39)',
-  ],
-  [
-    40,
-    'ba-vize',
-    'Aşağıdaki IP adreslerinden hangisi yayın adresi olarak kullanılmaktadır?',
-    [
-      ['A', '255.255.0.0'],
-      ['B', '0.0.0.0'],
-      ['C', '192.168.0.0'],
-      ['D', '255.255.255.255'],
-    ],
-    'D',
-    '255.255.255.255 yerel ağdaki tüm cihazlara paket göndermek için kullanılan genel yayın (broadcast) adresidir.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 40)',
-  ],
-  [
-    41,
-    'ba-vize',
-    'Aşağıdaki IP adreslerinden hangisi B sınıfı bir IP adresidir?',
-    [
-      ['A', '127.0.0.1'],
-      ['B', '214.50.32'],
-      ['C', '175.104.148.4'],
-      ['D', '225.220.12.18'],
-    ],
-    'C',
-    'B sınıfı IP adreslerinin ilk okteti 128–191 arasındadır; 175.104.148.4 adresi B sınıfındadır.',
-    'Bilgisayar Ağları Vize Çalışma Soruları (Soru 41)',
-  ],
-
-  // --- BÖLÜM 2: TCP/IP KATMANLARI, PROTOKOLLER VE AĞ KOMUTLARI (42–51) ---
-  [
-    42,
     'ba-tcpip',
     'TCP/IP modelindeki Uygulama (Application) katmanı, OSI modelindeki hangi katmanların görevlerini kapsar?',
     [
@@ -699,7 +101,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (OSI vs. TCP/IP)',
   ],
   [
-    43,
+    2,
     'ba-tcpip',
     'TCP/IP standartlarını anlatan dokümanların genel adı aşağıdakilerden hangisidir?',
     [
@@ -714,7 +116,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (TCP/IP Temelleri)',
   ],
   [
-    44,
+    3,
     'ba-tcpip',
     'Alan adı verilen isimler ile IP adreslerini birbirine bağlayan ve paylaştırılmış bir veritabanı olarak çalışan uygulama katmanı protokolü hangisidir?',
     [
@@ -729,7 +131,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Uygulama Katmanı Protokolleri)',
   ],
   [
-    45,
+    4,
     'ba-tcpip',
     'Ağdaki terminallere otomatik olarak IP adresi dağıtılmasını sağlayan protokol aşağıdakilerden hangisidir?',
     [
@@ -744,7 +146,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Uygulama Katmanı Protokolleri)',
   ],
   [
-    46,
+    5,
     'ba-tcpip',
     'E-posta göndermek ve e-posta almak için kullanılan uygulama katmanı protokolleri sırasıyla aşağıdakilerden hangisidir?',
     [
@@ -759,7 +161,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Uygulama Katmanı Protokolleri)',
   ],
   [
-    47,
+    6,
     'ba-tcpip',
     'Taşıma katmanında çalışan, paketlerin hedefe ulaşıp ulaşmadığını takip etmeyen ve ulaşmasını garantilemeyen protokol hangisidir?',
     [
@@ -774,7 +176,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Taşıma Katmanı Protokolleri)',
   ],
   [
-    48,
+    7,
     'ba-tcpip',
     'Bir IP adresini fiziksel (MAC) adrese dönüştürmek için yerel ağda kullanılan ağ katmanı protokolü aşağıdakilerden hangisidir?',
     [
@@ -789,7 +191,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Ağ Katmanı Protokolleri)',
   ],
   [
-    49,
+    8,
     'ba-tcpip',
     'Dial-up bağlantılarda kullanılan, SLIP’e benzemekle birlikte verileri sıkıştıran ve hata düzeltme algoritmaları içeren fiziksel katman protokolü hangisidir?',
     [
@@ -804,7 +206,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Fiziksel Katman Protokolleri)',
   ],
   [
-    50,
+    9,
     'ba-tcpip',
     'Ping komutu bir hedef bilgisayara varsayılan olarak hangi protokolle kaç baytlık paket gönderir?',
     [
@@ -818,7 +220,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Ping Komutu)',
   ],
   [
-    51,
+    10,
     'ba-tcpip',
     'Bir hedef adrese giderken paketin izlediği yönlendirme yolunu (atlama noktalarını) gösteren komut aşağıdakilerden hangisidir?',
     [
@@ -833,9 +235,9 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (Tracert Komutu)',
   ],
 
-  // --- BÖLÜM 3: IPv4 BAŞLIK YAPISI, ADRES TÜRLERİ VE IPv6 (52–60) ---
+  // --- BÖLÜM 2: IPv4 BAŞLIK YAPISI, ADRES TÜRLERİ VE IPv6 (11–19) ---
   [
-    52,
+    11,
     'ba-ipv4-ipv6',
     'Ağ katmanında taşınan IPv4 paketlerine verilen genel ad aşağıdakilerden hangisidir?',
     [
@@ -849,7 +251,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (IP Yapısı)',
   ],
   [
-    53,
+    12,
     'ba-ipv4-ipv6',
     'IPv4 başlığında paketin geçtiği her sistemde bir azaltılan ve sıfıra ulaştığında paketin ağdan çıkarılarak sonsuz döngülerin engellenmesini sağlayan alan hangisidir?',
     [
@@ -864,7 +266,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (IP Başlık Alanları)',
   ],
   [
-    54,
+    13,
     'ba-ipv4-ipv6',
     'Kaynak cihazın mesajı ağdaki tüm cihazlara değil yalnızca belirlediği hedef cihaz grubuna gönderdiği, D sınıfı (224–239) adreslerle ilişkilendirilen yayın türü hangisidir?',
     [
@@ -878,7 +280,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (IPv4 Yayınlar ve Sınıflar)',
   ],
   [
-    55,
+    14,
     'ba-ipv4-ipv6',
     'Aşağıdakilerden hangisi yerel ağlar için ayrılmış özel (private) IP adres aralıklarından biri değildir?',
     [
@@ -893,7 +295,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP ve IP Adresleme Ders Notu (Özel IP Adresleri)',
   ],
   [
-    56,
+    15,
     'ba-ipv4-ipv6',
     'Sistemde IP adresi alamayan bir cihaz, yeni bir IP adresi alana kadar geçici olarak hangi adresi alır?',
     [
@@ -907,7 +309,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (Adres Türleri)',
   ],
   [
-    57,
+    16,
     'ba-ipv4-ipv6',
     'Bir makinenin kendisiyle haberleşmesini (Loopback / Localhost) sağlayan ve TCP/IP yapılandırmasının düzgün çalışıp çalışmadığını test etmek için kullanılan adres hangisidir?',
     [
@@ -921,7 +323,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP ve IP Adresleme Ders Notu (Loopback)',
   ],
   [
-    58,
+    17,
     'ba-ipv4-ipv6',
     'Bir hostun gerçek ağ adresini bulabilmek için IP adresi ile alt ağ maskesi (subnet mask) bitleri hangi mantıksal işleme sokulur?',
     [
@@ -935,7 +337,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (IP Sınıfları ve Subnet Mask)',
   ],
   [
-    59,
+    18,
     'ba-ipv4-ipv6',
     'IP adresi 194.154.17.2 ve alt ağ maskesi 255.255.255.0 olan bir bilgisayarın ağ adresi ve yayın (broadcast) adresi sırasıyla nedir?',
     [
@@ -949,7 +351,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Ders Notu (AND İşlemi Örneği)',
   ],
   [
-    60,
+    19,
     'ba-ipv4-ipv6',
     'IPv6 adresleme sistemi ile ilgili aşağıdaki ifadelerden hangisi doğrudur?',
     [
@@ -963,9 +365,9 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'TCP/IP Ders Notu (IPv6 Adresler)',
   ],
 
-  // --- BÖLÜM 4: ALT AĞLARA BÖLME (IP SUBNETTING VE CIDR) (61–70) ---
+  // --- BÖLÜM 3: ALT AĞLARA BÖLME (IP SUBNETTING VE CIDR) (20–29) ---
   [
-    61,
+    20,
     'ba-subnetting',
     'CIDR (slaş) gösteriminde cihaz (host) bitleri için en az 2 bit ayrılmak zorunda olduğundan, adresin sınıfına bakılmaksızın uygun olan en büyük alt ağ maskesi hangisidir?',
     [
@@ -980,7 +382,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (Alt Ağlara Bölme ve CIDR)',
   ],
   [
-    62,
+    21,
     'ba-subnetting',
     'Alt ağlara bölme işleminde m adet host biti kalan bir alt ağa atanabilecek net kullanılabilir IP adresi sayısı hangi formülle bulunur?',
     [
@@ -994,7 +396,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (Subnetting Formülleri)',
   ],
   [
-    63,
+    22,
     'ba-subnetting',
     '192.168.1.0/24 IP bloğu 2 alt ağa (subnet) bölündüğünde yeni alt ağ maskesi ve her alt ağa tanımlanabilecek host sayısı sırasıyla nedir?',
     [
@@ -1008,7 +410,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (192.168.1.0/24 Örneği)',
   ],
   [
-    64,
+    23,
     'ba-subnetting',
     '37.1.1.0/24 IP bloğu her birinde en az 50 kullanıcı bulunacak şekilde 4 ofise (4 alt ağa) bölündüğünde yeni ön ek ve 2. alt ağın ağ adresi aşağıdakilerden hangisi olur?',
     [
@@ -1022,7 +424,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (37.1.1.0/24 Örneği)',
   ],
   [
-    65,
+    24,
     'ba-subnetting',
     '192.168.30.0/24 IP aralığı 4 alt ağa bölündüğünde oluşan 2. alt ağın yayın (broadcast) adresi aşağıdakilerden hangisidir?',
     [
@@ -1036,7 +438,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (192.168.30.0/24 Örneği)',
   ],
   [
-    66,
+    25,
     'ba-subnetting',
     '192.168.5.0/24 IP aralığı 5 alt ağa bölünmek istendiğinde kaç alt ağ biti ödünç alınır ve yeni alt ağ maskesi ne olur?',
     [
@@ -1050,7 +452,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (192.168.5.0/24 Örneği)',
   ],
   [
-    67,
+    26,
     'ba-subnetting',
     '154.65.0.0/16 ağı 14 alt ağa bölünmek istendiğinde yeni alt ağ maskesi ve her alt ağdaki net kullanılabilir IP sayısı sırasıyla hangisidir?',
     [
@@ -1064,7 +466,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (154.65.0.0/16 Örneği)',
   ],
   [
-    68,
+    27,
     'ba-subnetting',
     '191.192.255.0/16 IP bloğu 8 adet alt ağa bölündüğünde yeni alt ağ maskesi ve 2. alt ağın ağ (Subnet) adresi hangisidir?',
     [
@@ -1078,7 +480,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (191.192.255.0/16 Örneği)',
   ],
   [
-    69,
+    28,
     'ba-subnetting',
     '10.0.0.0/8 IP aralığı 2 alt ağa bölündüğünde yeni alt ağ maskesi ve 1. alt ağın yayın (broadcast) adresi sırasıyla hangisidir?',
     [
@@ -1092,7 +494,7 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
     'IP Adresleme Örnekleri (10.0.0.0/8 Örneği)',
   ],
   [
-    70,
+    29,
     'ba-subnetting',
     '191.87.0.0/18 IP bloğu 4 alt ağa bölündüğünde oluşan 2. alt ağın ağ adresi ve yayın (broadcast) adresi sırasıyla hangisidir?',
     [
@@ -1120,7 +522,7 @@ type RawBaOpenTuple = [
 
 const RAW_BA_OPEN_QUESTIONS: RawBaOpenTuple[] = [
   [
-    71,
+    30,
     'ba-ip-acik-uclu',
     '192.168.20.10 IPv4 adresini her oktet 8 bit olacak şekilde ikilik (binary) sayı sistemine çeviriniz.',
     'İkilik (Binary) Dönüşüm',
@@ -1136,7 +538,7 @@ Sonuç (32 bit):
     'IPv4 adresleri 4 adet 8 bitlik oktetten oluşur. Her oktet 0 ile 255 arasında değer alır ve ikilik sistemde 8 basamakla temsil edilir.',
   ],
   [
-    72,
+    31,
     'ba-ip-acik-uclu',
     'Aşağıdaki IPv4 adreslerinin her biri için IP sınıfını, varsayılan alt ağ maskesini, bağlı olduğu ağ numarasını ve broadcast (yayın) adresini yazınız:\na) 131.107.20.4\nb) 208.234.23.4\nc) 108.15.45.4',
     'Sınıf, Maske, Ağ ve Broadcast Hesabı',
@@ -1162,7 +564,7 @@ c) 108.15.45.4
     'Sınıflı IPv4 adreslemede ilk oktet sınıfı belirler. Ağ kısmı sabit kalırken host bitlerinin tamamı 0 yapıldığında ağ adresi, tamamı 1 (255) yapıldığında broadcast adresi elde edilir.',
   ],
   [
-    73,
+    32,
     'ba-ip-acik-uclu',
     '123.34.0.1 IP adresinin alt ağ maskesi 255.255.0.0 olarak verilmiştir. IP adresi ile alt ağ maskesini ikilik sistemde mantıksal VE (AND) işlemine sokarak ağ adresini ve sistem (host) adresini bulunuz.',
     'Mantıksal VE (AND) ile Ağ Adresi',
@@ -1178,7 +580,7 @@ Sistem Adresi : 123.34.0.1 (Host kısmı: 0.1)`,
     'IP adresi ile alt ağ maskesi bit düzeyinde VE (AND) işlemine tabi tutulduğunda cihazın bağlı olduğu ağ adresi kesin olarak bulunur.',
   ],
   [
-    74,
+    33,
     'ba-ip-acik-uclu',
     'IP adresi 194.154.17.2 ve alt ağ maskesi 255.255.255.0 olan bir sistemin ikilik (binary) gösterimini yazarak mantıksal AND işlemi ile ağ adresini ve broadcast (yayın) adresini hesaplayınız.',
     'İkilik AND ve Broadcast Hesabı',
@@ -1192,7 +594,7 @@ Broadcast Adresi          : 11000010.10011010.00010001.11111111 = 194.154.17.255
     'Maskenin son 8 biti 0 olduğu için son oktet host kısmıdır. Ağ adresinde son oktet 00000000 (0), broadcast adresinde 11111111 (255) olur.',
   ],
   [
-    75,
+    34,
     'ba-ip-acik-uclu',
     'IP adresi 154.42.194.17 ve alt ağ maskesi 255.255.229.0 olarak verildiğinde, ikilik sistemde mantıksal AND (VE) işlemi uygulayarak ağ adresini hesaplayınız.',
     'Bit Düzeyinde AND İşlemi',
@@ -1212,7 +614,7 @@ Ağ Adresi: 154.42.192.0`,
     'AND işleminde yalnızca her iki bitin de 1 olduğu basamaklar 1 kalır. 194 ve 229 sayılarının ortak 1 bitleri 128 ve 64 basamakları olduğundan sonuç 192 olur.',
   ],
   [
-    76,
+    35,
     'ba-ip-acik-uclu',
     'Alt ağ maskesi 255.255.255.0 olan bir ortamda 195.223.101.3 ve 195.223.101.15 IP adreslerine sahip iki bilgisayar, araya yönlendirici (router) gerekmeden doğrudan haberleşebilir mi? Ağ adreslerini hesaplayarak açıklayınız.',
     'Aynı Ağ Kontrolü',
@@ -1227,7 +629,7 @@ Aynı yerel ağda bulundukları için yönlendirici (router) olmadan doğrudan h
     'Alt ağ maskesi iki cihazın aynı ağda olup olmadığını belirler. Ağ adresleri eşitse paketler doğrudan yerel ağda (anahtar/switch üzerinden) iletilir; farklıysa yönlendirici (router) gerekir.',
   ],
   [
-    77,
+    36,
     'ba-ip-acik-uclu',
     '150 cihazdan oluşan bir yerel ağ (LAN) için en uygun IPv4 sınıfını seçiniz. Seçtiğiniz sınıfa uygun örnek bir özel ağ adresi, alt ağ maskesi, kullanılabilir IP aralığı ve broadcast adresini yazınız.',
     'Ağ Planlama (150 Cihaz)',
@@ -1242,7 +644,7 @@ Broadcast     : 192.168.2.255`,
     '150 cihaz için A veya B sınıfı çok büyük adres israfı oluşturur. C sınıfı (254 host) ihtiyacı tam ve verimli biçimde karşılar.',
   ],
   [
-    78,
+    37,
     'ba-ip-acik-uclu',
     'İki bölümünde 100\'er cihaz bulunan bir kurum için 192.168.1.0/24 IP bloğunu 2 alt ağa (subnet) bölünüz. Ödünç alınan bit sayısını, yeni alt ağ maskesini (CIDR ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'C Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
@@ -1266,7 +668,7 @@ Host / Alt Ağ : 2^7 - 2 = 126 (100 cihaz ihtiyacını karşılar)
     'Host kısmından 1 bit ödünç alındığında 256 adreslik C sınıfı blok 128\'er adreslik 2 eşit alt ağa ayrılır ve her alt ağda 126 cihaz adreslenebilir.',
   ],
   [
-    79,
+    38,
     'ba-ip-acik-uclu',
     'Bir şirketin her birinde 50 kullanıcı bulunan 4 ofisi vardır. Şirkete tahsis edilen 37.1.1.0/24 bloğunu her biri en az 50 kullanılabilir IP içeren 4 alt ağa bölünüz. Gerekli host bitini, alt ağ bitini, yeni maskeyi ve 4 ofis için alt ağ adreslerini, kullanılabilir IP aralıklarını ve yayın (broadcast) adreslerini yazınız.',
     'Kullanıcı Sayısına Göre Subnetting',
@@ -1285,7 +687,7 @@ Ofis 4: Ağ 37.1.1.192/26 | Aralık 37.1.1.193 - 37.1.1.254 | Broadcast 37.1.1.2
     'Kullanıcı sayısına göre alt ağlama yapılırken önce 2^m - 2 >= istenen kullanıcı sayısını sağlayan en küçük m değeri bulunur, kalan bitler alt ağ biti olarak maskeye eklenir.',
   ],
   [
-    80,
+    39,
     'ba-ip-acik-uclu',
     '192.168.30.0/24 IP aralığını 4 eşit alt ağa (subnet) bölünüz. Yeni alt ağ maskesini, alt ağ başına host sayısını ve 4 alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'C Sınıfı Alt Ağlara Bölme (4 Alt Ağ)',
@@ -1303,7 +705,7 @@ Host / Alt Ağ : 2^6 - 2 = 62
     '/26 maskesinde 2 alt ağ biti ve 6 host biti vardır. Her blok 64 adres içerir; ilk adres Network ID, son adres Broadcast olduğu için 62 kullanılabilir IP kalır.',
   ],
   [
-    81,
+    40,
     'ba-ip-acik-uclu',
     '192.168.5.0/24 IP aralığını 5 alt ağa (subnet) bölmeniz istenmektedir. Gerçekte kaç alt ağ oluşacağını, yeni alt ağ maskesini, alt ağ başına host sayısını ve oluşan tüm alt ağların Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'C Sınıfı Alt Ağlara Bölme (5 İhtiyaç -> 8 Alt Ağ)',
@@ -1325,7 +727,7 @@ Host / Alt Ağ : 2^5 - 2 = 30
     '5 alt ağ istendiğinde 2^2 = 4 yetersiz kaldığı için n = 3 seçilir ve 8 alt ağ oluşturulur; 5 tanesi kullanılır, 3 tanesi yedek kalır.',
   ],
   [
-    82,
+    41,
     'ba-ip-acik-uclu',
     '199.200.201.202/28 IP adresine sahip bir cihaz için:\na) Alt ağ maskesini (ondalık),\nb) Bağlı olduğu alt ağ adresini (Network ID),\nc) Bu alt ağa bağlanabilecek maksimum cihaz (host) sayısını,\nd) Bu alt ağın broadcast (yayın) adresini,\ne) Ana C sınıfı bloğun /28 ile bölünmesi sonucu tüm alt ağlara bağlanabilecek toplam cihaz sayısını hesaplayınız.',
     'CIDR Analizi (/28)',
@@ -1339,7 +741,7 @@ e) Toplam Cihaz     : 2^4 = 16 alt ağ => 16 x 14 = 224 cihaz`,
     '/28 maskesinde 4 alt ağ biti (16 alt ağ) ve 4 host biti (alt ağ başına 14 kullanılabilir adres) bulunur. 202 adresi 192-207 aralığına düşer.',
   ],
   [
-    83,
+    42,
     'ba-ip-acik-uclu',
     'Bir İSS, 128.211.0.0/16 bloğundan iki müşterisine CIDR ile 128.211.0.16/28 ve 128.211.0.32/28 bloklarını tahsis etmiştir. Her iki müşteri için ondalık alt ağ maskesini, kullanılabilir host sayısını, kullanılabilir IP aralığını ve broadcast adresini yazınız.',
     'İSS CIDR Blok Tahsisi (/28)',
@@ -1360,7 +762,7 @@ Müşteri 2 (128.211.0.32/28):
     'CIDR sayesinde İSS\'ler tek bir B sınıfı (/16) adres uzayını küçük /28 blokları hâlinde birden fazla müşteriye çakışmasız biçimde dağıtabilir.',
   ],
   [
-    84,
+    43,
     'ba-ip-acik-uclu',
     '131.192.0.0/16 B sınıfı IP aralığını 2 alt ağa (subnet) bölünüz. Yeni alt ağ maskesini (CIDR, ikilik ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'B Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
@@ -1384,7 +786,7 @@ Host / Alt Ağ : 2^15 - 2 = 32.766
     'B sınıfında alt ağ bitleri 3. oktetten alınır. /17 maskesi 3. oktette 128\'lik iki blok oluşturur ve her alt ağ 15 host bitine (32.766 host) sahip olur.',
   ],
   [
-    85,
+    44,
     'ba-ip-acik-uclu',
     '191.192.255.0/16 (B sınıfı 191.192.0.0/16 ana ağı) 8 adet alt ağa bölünmek istenmektedir. Ödünç alınacak bit sayısını, yeni alt ağ maskesini, alt ağ başına kullanılabilir host sayısını ve 8 alt ağın Network ID, host aralığı ve Broadcast adreslerini yazınız.',
     'B Sınıfı Alt Ağlara Bölme (8 Alt Ağ)',
@@ -1406,7 +808,7 @@ Host / Alt Ağ    : 2^13 - 2 = 8.190
     '/16 maskesi ilk 16 biti ağ olarak tanımladığı için 191.192.255.0/16 adresinin ana ağı 191.192.0.0/16\'dır. 3 bit eklenerek /19 ile 8 eşit alt ağa bölünür.',
   ],
   [
-    86,
+    45,
     'ba-ip-acik-uclu',
     '154.65.0.0/16 ağını 14 alt ağa (subnet) bölünüz. Gerçekte kaç alt ağ oluşacağını, yeni alt ağ maskesini, alt ağ başına ve toplam kullanılabilir IP sayısını ve 16 alt ağın tamamının kullanılabilir IP aralıklarını yazınız.',
     'B Sınıfı Alt Ağlara Bölme (14 İhtiyaç -> 16 Alt Ağ)',
@@ -1437,7 +839,7 @@ Toplam Kullanılabilir: 16 x 4.094 = 65.504 IP
     'İlk iki oktet (154.65) tüm alt ağlarda sabit kalır. 3. oktet 16\'şar artarak 16 alt ağ oluşturur ve her alt ağda 4.094 kullanılabilir IP yer alır.',
   ],
   [
-    87,
+    46,
     'ba-ip-acik-uclu',
     '10.0.0.0/8 A sınıfı IP aralığını 2 alt ağa (subnet) bölünüz. Eski ve yeni alt ağ maskesini (ikilik ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'A Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
@@ -1460,7 +862,7 @@ Host / Alt Ağ : 2^23 - 2 = 8.388.606
     'A sınıfında varsayılan maske /8\'dir. 2. oktetin en soldaki biti alt ağ biti yapıldığında 10.0.0.0/8 ağı iki büyük /9 alt ağına bölünür.',
   ],
   [
-    88,
+    47,
     'ba-ip-acik-uclu',
     '111.0.0.0/8 A sınıfı IP aralığını 4 alt ağa (subnet) ayırınız. Yeni alt ağ maskesini, alt ağ başına kullanılabilir host sayısını ve 4 alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
     'A Sınıfı Alt Ağlara Bölme (4 Alt Ağ)',
@@ -1479,7 +881,7 @@ Host / Alt Ağ : 2^22 - 2 = 4.194.302
     'A sınıfı /10 alt ağlamasında 2. oktet 0, 64, 128 ve 192 değerlerinden başlar; 3. ve 4. oktetler tamamen host bitlerine aittir.',
   ],
   [
-    89,
+    48,
     'ba-ip-acik-uclu',
     '145.143.0.0/17 IP adresinde 4 adet alt ağ oluşturmak için gerekli işlemleri gerçekleştiriniz. Yeni maskeyi ve 4 alt ağın 3. ve 4. oktetlerini 8\'li bitler halinde (Ağ Biti | Alt Ağ Biti | Host Biti) göstererek ondalık ağ ve broadcast aralıklarını yazınız.',
     'Sınıfsız (CIDR) Alt Ağlama (/17 -> /19)',
@@ -1507,7 +909,7 @@ Host / Alt Ağ : 2^13 - 2 = 8.190
     'Orijinal /17 ağ bitine (3. oktetteki ilk 0 bitine) dokunulmaz. Yalnızca host kısmından 2 bit alt ağ biti olarak alınır; bu nedenle 4 alt ağ 0 ile 127 aralığını kapsar.',
   ],
   [
-    90,
+    49,
     'ba-ip-acik-uclu',
     '191.87.0.0/18 IP adresinde 4 adet alt ağ oluşturmak için gerekli işlemleri gerçekleştiriniz. Yeni maskeyi ve 4 alt ağın 3. ve 4. oktetlerini 8\'li bitler halinde göstererek ondalık ağ ve broadcast aralıklarını yazınız.',
     'Sınıfsız (CIDR) Alt Ağlama (/18 -> /20)',
@@ -1535,7 +937,7 @@ Host / Alt Ağ : 2^12 - 2 = 4.094
     '/18 bloğu 191.87.0.0 - 191.87.63.255 aralığını kapsar. 2 bit alt ağ biti eklenince /20 ile 16\'şar artan 4 eşit alt ağ elde edilir.',
   ],
   [
-    91,
+    50,
     'ba-ip-acik-uclu',
     'IPv6 adresleme kurallarına göre aşağıdaki işlemleri yapınız:\na) 2001:0DB8:0400:965a:0000:0000:0000:0001 adresini :: kullanarak kısaltınız.\nb) 2001:0DB8:400:965a:0042::1 ve 2001:0DB8:400:965a:: adreslerinin tam (8 gruplu) hâlini yazınız.\nc) FE80:0000:0000:0000:02A0:D2FF:FEA5:E9F5/64 adresinin Ağ (Network) ve Host (Interface) kısımlarını ayırınız.',
     'IPv6 Kısaltma, Açma ve Ön Ek Ayrımı',
@@ -1609,15 +1011,14 @@ const { questions: baQuestions, report: baDedupReport } =
 export const bilgisayarAglariTopic: StudyTopic = {
   id: 'bilgisayar-aglari',
   title: 'Bilgisayar Ağları',
-  subtitle: 'Vize + Final + Açık Uçlu IP Adresleme (91 Soru)',
+  subtitle: 'Final + Açık Uçlu IP Adresleme (50 Soru)',
   description:
-    'OSI ve TCP/IP katmanları, ağ topolojileri, kablolama, ağ cihazları, protokoller, IPv4/IPv6 adresleme, test soruları ve açık uçlu IP adresleme / alt ağ (subnetting) uygulamaları.',
+    'TCP/IP katmanları, protokoller, ağ komutları, IPv4/IPv6 adresleme, alt ağlara bölme (subnetting/CIDR) test soruları ve açık uçlu IP adresleme uygulamaları.',
   createdAt: '2026-12-27',
   referenceTitle: 'Bilgisayar Ağları Hızlı Referans',
   referenceShortLabel: 'Ağ Özeti',
   referenceSchemas: baReferenceSchemas,
   deduplicationReport: baDedupReport,
-  examMixRules: [{ subtopicId: 'ba-vize', ratio: 0.35, min: 3 }],
   subtopics: baSubtopics,
   questions: baQuestions,
 };
