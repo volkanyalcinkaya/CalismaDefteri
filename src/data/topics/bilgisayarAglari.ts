@@ -32,6 +32,12 @@ const baSubtopics: SubtopicDefinition[] = [
     startNumber: 61,
     endNumber: 70,
   },
+  {
+    id: 'ba-ip-acik-uclu',
+    title: 'Bölüm 5: IP Adresleme ve Alt Ağ Uygulamaları (Açık Uçlu)',
+    startNumber: 71,
+    endNumber: 91,
+  },
 ];
 
 const baReferenceSchemas: ReferenceSchema[] = [
@@ -1101,11 +1107,460 @@ const RAW_BA_QUESTIONS: RawBaTuple[] = [
   ],
 ];
 
+type RawBaOpenTuple = [
+  number: number,
+  subtopicId: string,
+  text: string,
+  openTaskLabel: string,
+  openPlaceholder: string,
+  hint: string,
+  modelAnswer: string,
+  explanation: string,
+];
+
+const RAW_BA_OPEN_QUESTIONS: RawBaOpenTuple[] = [
+  [
+    71,
+    'ba-ip-acik-uclu',
+    '192.168.20.10 IPv4 adresini her oktet 8 bit olacak şekilde ikilik (binary) sayı sistemine çeviriniz.',
+    'İkilik (Binary) Dönüşüm',
+    'Örn: 11000000.10101000.xxxxxxxx.xxxxxxxx',
+    'Her okteti soldan sağa 128, 64, 32, 16, 8, 4, 2, 1 basamak ağırlıklarının toplamı şeklinde yazarak karşılık gelen bitlere 1, diğerlerine 0 koyun.',
+    `192 = 128 + 64          = 11000000
+168 = 128 + 32 + 8      = 10101000
+ 20 = 16 + 4            = 00010100
+ 10 = 8 + 2             = 00001010
+
+Sonuç (32 bit):
+11000000.10101000.00010100.00001010`,
+    'IPv4 adresleri 4 adet 8 bitlik oktetten oluşur. Her oktet 0 ile 255 arasında değer alır ve ikilik sistemde 8 basamakla temsil edilir.',
+  ],
+  [
+    72,
+    'ba-ip-acik-uclu',
+    'Aşağıdaki IPv4 adreslerinin her biri için IP sınıfını, varsayılan alt ağ maskesini, bağlı olduğu ağ numarasını ve broadcast (yayın) adresini yazınız:\na) 131.107.20.4\nb) 208.234.23.4\nc) 108.15.45.4',
+    'Sınıf, Maske, Ağ ve Broadcast Hesabı',
+    'a) Sınıf: ..., Maske: ..., Ağ: ..., Broadcast: ...\nb) ...\nc) ...',
+    'İlk oktete göre sınıfı belirleyin: A (1-126, /8), B (128-191, /16), C (192-223, /24). Ağ adresinde host oktetleri 0, broadcast adresinde 255 olur.',
+    `a) 131.107.20.4
+   Sınıf: B Sınıfı (128-191)
+   Alt Ağ Maskesi: 255.255.0.0 (/16)
+   Ağ Numarası:    131.107.0.0
+   Broadcast:      131.107.255.255
+
+b) 208.234.23.4
+   Sınıf: C Sınıfı (192-223)
+   Alt Ağ Maskesi: 255.255.255.0 (/24)
+   Ağ Numarası:    208.234.23.0
+   Broadcast:      208.234.23.255
+
+c) 108.15.45.4
+   Sınıf: A Sınıfı (1-126)
+   Alt Ağ Maskesi: 255.0.0.0 (/8)
+   Ağ Numarası:    108.0.0.0
+   Broadcast:      108.255.255.255`,
+    'Sınıflı IPv4 adreslemede ilk oktet sınıfı belirler. Ağ kısmı sabit kalırken host bitlerinin tamamı 0 yapıldığında ağ adresi, tamamı 1 (255) yapıldığında broadcast adresi elde edilir.',
+  ],
+  [
+    73,
+    'ba-ip-acik-uclu',
+    '123.34.0.1 IP adresinin alt ağ maskesi 255.255.0.0 olarak verilmiştir. IP adresi ile alt ağ maskesini ikilik sistemde mantıksal VE (AND) işlemine sokarak ağ adresini ve sistem (host) adresini bulunuz.',
+    'Mantıksal VE (AND) ile Ağ Adresi',
+    'İkilik gösterimi ve AND sonucunu yazınız (Örn: Ağ Adresi: 123.34.x.x)...',
+    'Mantıksal VE (AND) işleminde maskenin 1 olan bitleri IP bitini korur, 0 olan bitleri sonucu 0 yapar. 123 = 01111011, 34 = 00100010.',
+    `IP Adresi  (123.34.0.1)  : 01111011.00100010.00000000.00000001
+Maske      (255.255.0.0) : 11111111.11111111.00000000.00000000
+                           ----------------------------------- (VE / AND)
+Ağ Adresi  (123.34.0.0)  : 01111011.00100010.00000000.00000000
+
+Ağ Adresi     : 123.34.0.0
+Sistem Adresi : 123.34.0.1 (Host kısmı: 0.1)`,
+    'IP adresi ile alt ağ maskesi bit düzeyinde VE (AND) işlemine tabi tutulduğunda cihazın bağlı olduğu ağ adresi kesin olarak bulunur.',
+  ],
+  [
+    74,
+    'ba-ip-acik-uclu',
+    'IP adresi 194.154.17.2 ve alt ağ maskesi 255.255.255.0 olan bir sistemin ikilik (binary) gösterimini yazarak mantıksal AND işlemi ile ağ adresini ve broadcast (yayın) adresini hesaplayınız.',
+    'İkilik AND ve Broadcast Hesabı',
+    'IP (ikilik), Maske (ikilik), Ağ Adresi ve Broadcast Adresini yazınız...',
+    'Önce 194, 154, 17, 2 sayılarını 8 bitlik ikilik forma çevirip maskeyle AND yapın. Broadcast için host kısmındaki tüm 0 bitlerini 1 yapın.',
+    `IP Adresi (194.154.17.2)  : 11000010.10011010.00010001.00000010
+Maske     (255.255.255.0) : 11111111.11111111.11111111.00000000
+                            ----------------------------------- (AND)
+Ağ Adresi                 : 11000010.10011010.00010001.00000000 = 194.154.17.0
+Broadcast Adresi          : 11000010.10011010.00010001.11111111 = 194.154.17.255`,
+    'Maskenin son 8 biti 0 olduğu için son oktet host kısmıdır. Ağ adresinde son oktet 00000000 (0), broadcast adresinde 11111111 (255) olur.',
+  ],
+  [
+    75,
+    'ba-ip-acik-uclu',
+    'IP adresi 154.42.194.17 ve alt ağ maskesi 255.255.229.0 olarak verildiğinde, ikilik sistemde mantıksal AND (VE) işlemi uygulayarak ağ adresini hesaplayınız.',
+    'Bit Düzeyinde AND İşlemi',
+    '3. oktette 194 AND 229 işlemini gösterip ağ adresini yazınız...',
+    'İlk iki oktet 255 ile AND yapıldığında değişmez, 4. oktet 0 ile AND yapıldığında 0 olur. Yalnızca 3. oktette 194 (11000010) ile 229 (11100101) değerlerini bit bit AND yapın.',
+    `IP Adresi (154.42.194.17) : 10011010.00101010.11000010.00010001
+Maske     (255.255.229.0) : 11111111.11111111.11100101.00000000
+                            ----------------------------------- (AND)
+Ağ Adresi                 : 10011010.00101010.11000000.00000000
+
+3. Oktet Kontrolü:
+  194 = 11000010
+  229 = 11100101
+  AND = 11000000 = 128 + 64 = 192
+
+Ağ Adresi: 154.42.192.0`,
+    'AND işleminde yalnızca her iki bitin de 1 olduğu basamaklar 1 kalır. 194 ve 229 sayılarının ortak 1 bitleri 128 ve 64 basamakları olduğundan sonuç 192 olur.',
+  ],
+  [
+    76,
+    'ba-ip-acik-uclu',
+    'Alt ağ maskesi 255.255.255.0 olan bir ortamda 195.223.101.3 ve 195.223.101.15 IP adreslerine sahip iki bilgisayar, araya yönlendirici (router) gerekmeden doğrudan haberleşebilir mi? Ağ adreslerini hesaplayarak açıklayınız.',
+    'Aynı Ağ Kontrolü',
+    'Her iki IP için ağ adresini hesaplayıp doğrudan haberleşme durumunu açıklayınız...',
+    'İki cihazın doğrudan (router olmadan) haberleşebilmesi için IP adreslerinin alt ağ maskesi ile AND işleminden çıkan ağ adreslerinin aynı olması gerekir.',
+    `1. Bilgisayar: 195.223.101.3  AND 255.255.255.0 = 195.223.101.0
+2. Bilgisayar: 195.223.101.15 AND 255.255.255.0 = 195.223.101.0
+
+Sonuç:
+Her iki bilgisayarın ağ adresi aynıdır (195.223.101.0).
+Aynı yerel ağda bulundukları için yönlendirici (router) olmadan doğrudan haberleşebilirler.`,
+    'Alt ağ maskesi iki cihazın aynı ağda olup olmadığını belirler. Ağ adresleri eşitse paketler doğrudan yerel ağda (anahtar/switch üzerinden) iletilir; farklıysa yönlendirici (router) gerekir.',
+  ],
+  [
+    77,
+    'ba-ip-acik-uclu',
+    '150 cihazdan oluşan bir yerel ağ (LAN) için en uygun IPv4 sınıfını seçiniz. Seçtiğiniz sınıfa uygun örnek bir özel ağ adresi, alt ağ maskesi, kullanılabilir IP aralığı ve broadcast adresini yazınız.',
+    'Ağ Planlama (150 Cihaz)',
+    'Uygun sınıfı, örnek ağ adresini, maskeyi, IP aralığını ve broadcast adresini yazınız...',
+    'C sınıfı bir ağda 8 host biti bulunur ve 2^8 - 2 = 254 kullanılabilir IP sağlar; 150 cihazı en az israfla karşılar. Özel C sınıfı aralığı 192.168.x.0/24 şeklindedir.',
+    `Seçilen Sınıf : C Sınıfı (2^8 - 2 = 254 kullanılabilir host >= 150)
+Örnek Ağ      : 192.168.2.0/24
+Alt Ağ Maskesi: 255.255.255.0
+İlk IP Adresi : 192.168.2.1
+Son IP Adresi : 192.168.2.254 (150 cihaz için .1 - .150 arası atanabilir)
+Broadcast     : 192.168.2.255`,
+    '150 cihaz için A veya B sınıfı çok büyük adres israfı oluşturur. C sınıfı (254 host) ihtiyacı tam ve verimli biçimde karşılar.',
+  ],
+  [
+    78,
+    'ba-ip-acik-uclu',
+    'İki bölümünde 100\'er cihaz bulunan bir kurum için 192.168.1.0/24 IP bloğunu 2 alt ağa (subnet) bölünüz. Ödünç alınan bit sayısını, yeni alt ağ maskesini (CIDR ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'C Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
+    'n değeri, yeni maske, host sayısı ve 1. / 2. alt ağ adreslerini yazınız...',
+    '2^n >= 2 formülünden n = 1 bit ödünç alınır. Yeni maske 24 + 1 = /25 (255.255.255.128) olur. Kalan 7 host biti ile alt ağ başına 2^7 - 2 = 126 cihaz desteklenir.',
+    `Alt Ağ Sayısı : 2^n >= 2  => n = 1 (2^1 = 2 alt ağ)
+Yeni Maske    : /24 + 1 = /25
+İkilik Maske  : 11111111.11111111.11111111.10000000
+Ondalık Maske : 255.255.255.128
+Host / Alt Ağ : 2^7 - 2 = 126 (100 cihaz ihtiyacını karşılar)
+
+1. Alt Ağ:
+   Network ID : 192.168.1.0/25
+   Host Aralığı: 192.168.1.1 - 192.168.1.126
+   Broadcast  : 192.168.1.127
+
+2. Alt Ağ:
+   Network ID : 192.168.1.128/25
+   Host Aralığı: 192.168.1.129 - 192.168.1.254
+   Broadcast  : 192.168.1.255`,
+    'Host kısmından 1 bit ödünç alındığında 256 adreslik C sınıfı blok 128\'er adreslik 2 eşit alt ağa ayrılır ve her alt ağda 126 cihaz adreslenebilir.',
+  ],
+  [
+    79,
+    'ba-ip-acik-uclu',
+    'Bir şirketin her birinde 50 kullanıcı bulunan 4 ofisi vardır. Şirkete tahsis edilen 37.1.1.0/24 bloğunu her biri en az 50 kullanılabilir IP içeren 4 alt ağa bölünüz. Gerekli host bitini, alt ağ bitini, yeni maskeyi ve 4 ofis için alt ağ adreslerini, kullanılabilir IP aralıklarını ve yayın (broadcast) adreslerini yazınız.',
+    'Kullanıcı Sayısına Göre Subnetting',
+    'Host biti, yeni maske (/26) ve 4 ofisin adres aralıklarını yazınız...',
+    '50 kullanıcı + 2 (ağ ve yayın) = 52 adres gerekir. 2^6 = 64 >= 52 olduğundan 6 host biti bırakılır, kalan 2 bit alt ağ biti olur (24 + 2 = /26).',
+    `Gerekli Host Biti   : 50 + 2 = 52 <= 2^6 (64) => m = 6 bit
+Kullanılabilir Host : 2^6 - 2 = 62 host / alt ağ
+Alt Ağ Biti         : 8 - 6 = 2 bit => 2^2 = 4 alt ağ
+Yeni Maske          : /24 + 2 = /26 (255.255.255.192)
+Blok Artış Miktarı  : 256 - 192 = 64
+
+Ofis 1: Ağ 37.1.1.0/26   | Aralık 37.1.1.1   - 37.1.1.62  | Broadcast 37.1.1.63
+Ofis 2: Ağ 37.1.1.64/26  | Aralık 37.1.1.65  - 37.1.1.126 | Broadcast 37.1.1.127
+Ofis 3: Ağ 37.1.1.128/26 | Aralık 37.1.1.129 - 37.1.1.190 | Broadcast 37.1.1.191
+Ofis 4: Ağ 37.1.1.192/26 | Aralık 37.1.1.193 - 37.1.1.254 | Broadcast 37.1.1.255`,
+    'Kullanıcı sayısına göre alt ağlama yapılırken önce 2^m - 2 >= istenen kullanıcı sayısını sağlayan en küçük m değeri bulunur, kalan bitler alt ağ biti olarak maskeye eklenir.',
+  ],
+  [
+    80,
+    'ba-ip-acik-uclu',
+    '192.168.30.0/24 IP aralığını 4 eşit alt ağa (subnet) bölünüz. Yeni alt ağ maskesini, alt ağ başına host sayısını ve 4 alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'C Sınıfı Alt Ağlara Bölme (4 Alt Ağ)',
+    'Yeni maske, host sayısı ve 4 alt ağın adres bilgilerini yazınız...',
+    '4 alt ağ için 2^n >= 4 => n = 2 bit ödünç alınır. Maske /26 (255.255.255.192) olur ve son oktet 64\'er artar.',
+    `Alt Ağ Biti   : 2^n >= 4 => n = 2 (2^2 = 4 alt ağ)
+Yeni Maske    : /24 + 2 = /26 (255.255.255.192)
+İkilik Maske  : 11111111.11111111.11111111.11000000
+Host / Alt Ağ : 2^6 - 2 = 62
+
+1. Alt Ağ: 192.168.30.0   | 192.168.30.1   - 192.168.30.62  | Broadcast: 192.168.30.63
+2. Alt Ağ: 192.168.30.64  | 192.168.30.65  - 192.168.30.126 | Broadcast: 192.168.30.127
+3. Alt Ağ: 192.168.30.128 | 192.168.30.129 - 192.168.30.190 | Broadcast: 192.168.30.191
+4. Alt Ağ: 192.168.30.192 | 192.168.30.193 - 192.168.30.254 | Broadcast: 192.168.30.255`,
+    '/26 maskesinde 2 alt ağ biti ve 6 host biti vardır. Her blok 64 adres içerir; ilk adres Network ID, son adres Broadcast olduğu için 62 kullanılabilir IP kalır.',
+  ],
+  [
+    81,
+    'ba-ip-acik-uclu',
+    '192.168.5.0/24 IP aralığını 5 alt ağa (subnet) bölmeniz istenmektedir. Gerçekte kaç alt ağ oluşacağını, yeni alt ağ maskesini, alt ağ başına host sayısını ve oluşan tüm alt ağların Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'C Sınıfı Alt Ağlara Bölme (5 İhtiyaç -> 8 Alt Ağ)',
+    'n değeri, yeni maske (/27), host sayısı ve oluşan 8 alt ağı yazınız...',
+    'Alt ağ sayısı 2\'nin kuvveti olmak zorundadır: 2^n >= 5 için en küçük n = 3 (2^3 = 8 alt ağ). Yeni maske /27 (255.255.255.224), artış miktarı 32 olur.',
+    `Alt Ağ Biti   : 2^n >= 5 => n = 3 (2^3 = 8 alt ağ oluşur)
+Yeni Maske    : /24 + 3 = /27 (255.255.255.224)
+İkilik Maske  : 11111111.11111111.11111111.11100000
+Host / Alt Ağ : 2^5 - 2 = 30
+
+1. Alt Ağ: 192.168.5.0   | 192.168.5.1   - 192.168.5.30  | Broadcast: 192.168.5.31
+2. Alt Ağ: 192.168.5.32  | 192.168.5.33  - 192.168.5.62  | Broadcast: 192.168.5.63
+3. Alt Ağ: 192.168.5.64  | 192.168.5.65  - 192.168.5.94  | Broadcast: 192.168.5.95
+4. Alt Ağ: 192.168.5.96  | 192.168.5.97  - 192.168.5.126 | Broadcast: 192.168.5.127
+5. Alt Ağ: 192.168.5.128 | 192.168.5.129 - 192.168.5.158 | Broadcast: 192.168.5.159
+6. Alt Ağ: 192.168.5.160 | 192.168.5.161 - 192.168.5.190 | Broadcast: 192.168.5.191
+7. Alt Ağ: 192.168.5.192 | 192.168.5.193 - 192.168.5.222 | Broadcast: 192.168.5.223
+8. Alt Ağ: 192.168.5.224 | 192.168.5.225 - 192.168.5.254 | Broadcast: 192.168.5.255`,
+    '5 alt ağ istendiğinde 2^2 = 4 yetersiz kaldığı için n = 3 seçilir ve 8 alt ağ oluşturulur; 5 tanesi kullanılır, 3 tanesi yedek kalır.',
+  ],
+  [
+    82,
+    'ba-ip-acik-uclu',
+    '199.200.201.202/28 IP adresine sahip bir cihaz için:\na) Alt ağ maskesini (ondalık),\nb) Bağlı olduğu alt ağ adresini (Network ID),\nc) Bu alt ağa bağlanabilecek maksimum cihaz (host) sayısını,\nd) Bu alt ağın broadcast (yayın) adresini,\ne) Ana C sınıfı bloğun /28 ile bölünmesi sonucu tüm alt ağlara bağlanabilecek toplam cihaz sayısını hesaplayınız.',
+    'CIDR Analizi (/28)',
+    'a) Maske: ...\nb) Ağ Adresi: ...\nc) Host/Alt Ağ: ...\nd) Broadcast: ...\ne) Toplam Host: ...',
+    '/28 maskesi 255.255.255.240 (son oktet 11110000) demektir. Blok boyutu 256 - 240 = 16\'dır. 202 sayısından küçük veya eşit en büyük 16 katını bulun (16 x 12 = 192).',
+    `a) Alt Ağ Maskesi   : 255.255.255.240 (11111111.11111111.11111111.11110000)
+b) Alt Ağ Adresi    : 199.200.201.192  (202 AND 240 = 192; 192..207 bloğu)
+c) Alt Ağda Cihaz   : 2^4 - 2 = 14 cihaz (199.200.201.193 - 199.200.201.206)
+d) Broadcast Adresi : 199.200.201.207
+e) Toplam Cihaz     : 2^4 = 16 alt ağ => 16 x 14 = 224 cihaz`,
+    '/28 maskesinde 4 alt ağ biti (16 alt ağ) ve 4 host biti (alt ağ başına 14 kullanılabilir adres) bulunur. 202 adresi 192-207 aralığına düşer.',
+  ],
+  [
+    83,
+    'ba-ip-acik-uclu',
+    'Bir İSS, 128.211.0.0/16 bloğundan iki müşterisine CIDR ile 128.211.0.16/28 ve 128.211.0.32/28 bloklarını tahsis etmiştir. Her iki müşteri için ondalık alt ağ maskesini, kullanılabilir host sayısını, kullanılabilir IP aralığını ve broadcast adresini yazınız.',
+    'İSS CIDR Blok Tahsisi (/28)',
+    'Maske, host sayısı, Müşteri 1 ve Müşteri 2 IP aralıklarını yazınız...',
+    '/28 ön eki 255.255.255.240 maskesine ve 16\'lık blok boyutuna karşılık gelir. Her blokta ilk adres ağ, son adres broadcast olduğu için 14 kullanılabilir IP kalır.',
+    `Alt Ağ Maskesi      : 255.255.255.240 (/28)
+Kullanılabilir Host : 2^4 - 2 = 14 IP / müşteri
+
+Müşteri 1 (128.211.0.16/28):
+   Ağ Adresi    : 128.211.0.16
+   Host Aralığı : 128.211.0.17 - 128.211.0.30
+   Broadcast    : 128.211.0.31
+
+Müşteri 2 (128.211.0.32/28):
+   Ağ Adresi    : 128.211.0.32
+   Host Aralığı : 128.211.0.33 - 128.211.0.46
+   Broadcast    : 128.211.0.47`,
+    'CIDR sayesinde İSS\'ler tek bir B sınıfı (/16) adres uzayını küçük /28 blokları hâlinde birden fazla müşteriye çakışmasız biçimde dağıtabilir.',
+  ],
+  [
+    84,
+    'ba-ip-acik-uclu',
+    '131.192.0.0/16 B sınıfı IP aralığını 2 alt ağa (subnet) bölünüz. Yeni alt ağ maskesini (CIDR, ikilik ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'B Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
+    'Yeni maske (/17), host sayısı ve 2 alt ağın adres aralıklarını yazınız...',
+    '2^n >= 2 => n = 1 bit 3. oktetten ödünç alınır. Maske /17 (255.255.128.0) olur; 3. oktet 0-127 ve 128-255 olarak ikiye ayrılır.',
+    `Alt Ağ Biti   : 2^n >= 2 => n = 1 (2 alt ağ)
+Yeni Maske    : /16 + 1 = /17
+İkilik Maske  : 11111111.11111111.10000000.00000000
+Ondalık Maske : 255.255.128.0
+Host / Alt Ağ : 2^15 - 2 = 32.766
+
+1. Alt Ağ:
+   Network ID  : 131.192.0.0/17
+   Host Aralığı: 131.192.0.1 - 131.192.127.254
+   Broadcast   : 131.192.127.255
+
+2. Alt Ağ:
+   Network ID  : 131.192.128.0/17
+   Host Aralığı: 131.192.128.1 - 131.192.255.254
+   Broadcast   : 131.192.255.255`,
+    'B sınıfında alt ağ bitleri 3. oktetten alınır. /17 maskesi 3. oktette 128\'lik iki blok oluşturur ve her alt ağ 15 host bitine (32.766 host) sahip olur.',
+  ],
+  [
+    85,
+    'ba-ip-acik-uclu',
+    '191.192.255.0/16 (B sınıfı 191.192.0.0/16 ana ağı) 8 adet alt ağa bölünmek istenmektedir. Ödünç alınacak bit sayısını, yeni alt ağ maskesini, alt ağ başına kullanılabilir host sayısını ve 8 alt ağın Network ID, host aralığı ve Broadcast adreslerini yazınız.',
+    'B Sınıfı Alt Ağlara Bölme (8 Alt Ağ)',
+    'n değeri, yeni maske (/19), host sayısı ve 8 alt ağı yazınız...',
+    '8 alt ağ için 2^n = 8 => n = 3 bit 3. oktetten alınır. Yeni maske /19 (255.255.224.0) olur ve 3. oktet 256 - 224 = 32 artarak ilerler.',
+    `Ödünç Alınan Bit : 2^n = 8 => n = 3 bit
+Yeni Maske       : /16 + 3 = /19 (255.255.224.0)
+Host / Alt Ağ    : 2^13 - 2 = 8.190
+3. Oktet Artışı  : 256 - 224 = 32
+
+1. Alt Ağ: 191.192.0.0   | 191.192.0.1   - 191.192.31.254  | Broadcast: 191.192.31.255
+2. Alt Ağ: 191.192.32.0  | 191.192.32.1  - 191.192.63.254  | Broadcast: 191.192.63.255
+3. Alt Ağ: 191.192.64.0  | 191.192.64.1  - 191.192.95.254  | Broadcast: 191.192.95.255
+4. Alt Ağ: 191.192.96.0  | 191.192.96.1  - 191.192.127.254 | Broadcast: 191.192.127.255
+5. Alt Ağ: 191.192.128.0 | 191.192.128.1 - 191.192.159.254 | Broadcast: 191.192.159.255
+6. Alt Ağ: 191.192.160.0 | 191.192.160.1 - 191.192.191.254 | Broadcast: 191.192.191.255
+7. Alt Ağ: 191.192.192.0 | 191.192.192.1 - 191.192.223.254 | Broadcast: 191.192.223.255
+8. Alt Ağ: 191.192.224.0 | 191.192.224.1 - 191.192.255.254 | Broadcast: 191.192.255.255`,
+    '/16 maskesi ilk 16 biti ağ olarak tanımladığı için 191.192.255.0/16 adresinin ana ağı 191.192.0.0/16\'dır. 3 bit eklenerek /19 ile 8 eşit alt ağa bölünür.',
+  ],
+  [
+    86,
+    'ba-ip-acik-uclu',
+    '154.65.0.0/16 ağını 14 alt ağa (subnet) bölünüz. Gerçekte kaç alt ağ oluşacağını, yeni alt ağ maskesini, alt ağ başına ve toplam kullanılabilir IP sayısını ve 16 alt ağın tamamının kullanılabilir IP aralıklarını yazınız.',
+    'B Sınıfı Alt Ağlara Bölme (14 İhtiyaç -> 16 Alt Ağ)',
+    'n değeri, yeni maske (/20), host sayıları ve 3. oktette 16\'şar artan aralıkları yazınız...',
+    '2^n >= 14 => n = 4 (16 alt ağ). Yeni maske /20 (255.255.240.0), kalan host biti 12 (2^12 - 2 = 4.094). 3. oktet 16\'şar artar (0..15, 16..31, ..., 240..255).',
+    `Alt Ağ Biti          : 2^n >= 14 => n = 4 (2^4 = 16 alt ağ)
+Yeni Maske           : /16 + 4 = /20 (255.255.240.0)
+Host / Alt Ağ        : 2^12 - 2 = 4.094
+Toplam Kullanılabilir: 16 x 4.094 = 65.504 IP
+3. Oktet Artışı      : 256 - 240 = 16
+
+ 1. Alt Ağ: 154.65.0.1   - 154.65.15.254   (Ağ: .0.0   | Broadcast: .15.255)
+ 2. Alt Ağ: 154.65.16.1  - 154.65.31.254   (Ağ: .16.0  | Broadcast: .31.255)
+ 3. Alt Ağ: 154.65.32.1  - 154.65.47.254   (Ağ: .32.0  | Broadcast: .47.255)
+ 4. Alt Ağ: 154.65.48.1  - 154.65.63.254   (Ağ: .48.0  | Broadcast: .63.255)
+ 5. Alt Ağ: 154.65.64.1  - 154.65.79.254   (Ağ: .64.0  | Broadcast: .79.255)
+ 6. Alt Ağ: 154.65.80.1  - 154.65.95.254   (Ağ: .80.0  | Broadcast: .95.255)
+ 7. Alt Ağ: 154.65.96.1  - 154.65.111.254  (Ağ: .96.0  | Broadcast: .111.255)
+ 8. Alt Ağ: 154.65.112.1 - 154.65.127.254  (Ağ: .112.0 | Broadcast: .127.255)
+ 9. Alt Ağ: 154.65.128.1 - 154.65.143.254  (Ağ: .128.0 | Broadcast: .143.255)
+10. Alt Ağ: 154.65.144.1 - 154.65.159.254  (Ağ: .144.0 | Broadcast: .159.255)
+11. Alt Ağ: 154.65.160.1 - 154.65.175.254  (Ağ: .160.0 | Broadcast: .175.255)
+12. Alt Ağ: 154.65.176.1 - 154.65.191.254  (Ağ: .176.0 | Broadcast: .191.255)
+13. Alt Ağ: 154.65.192.1 - 154.65.207.254  (Ağ: .192.0 | Broadcast: .207.255)
+14. Alt Ağ: 154.65.208.1 - 154.65.223.254  (Ağ: .208.0 | Broadcast: .223.255)
+15. Alt Ağ: 154.65.224.1 - 154.65.239.254  (Ağ: .224.0 | Broadcast: .239.255)
+16. Alt Ağ: 154.65.240.1 - 154.65.255.254  (Ağ: .240.0 | Broadcast: .255.255)`,
+    'İlk iki oktet (154.65) tüm alt ağlarda sabit kalır. 3. oktet 16\'şar artarak 16 alt ağ oluşturur ve her alt ağda 4.094 kullanılabilir IP yer alır.',
+  ],
+  [
+    87,
+    'ba-ip-acik-uclu',
+    '10.0.0.0/8 A sınıfı IP aralığını 2 alt ağa (subnet) bölünüz. Eski ve yeni alt ağ maskesini (ikilik ve ondalık), alt ağ başına kullanılabilir host sayısını ve her iki alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'A Sınıfı Alt Ağlara Bölme (2 Alt Ağ)',
+    'Eski/yeni maske (/9), host sayısı ve 2 alt ağın adreslerini yazınız...',
+    'A sınıfında 2. oktetten 1 bit ödünç alınır (8 + 1 = /9). Yeni maske 255.128.0.0 olur ve 2. oktet 0-127 ile 128-255 olarak ayrılır.',
+    `Alt Ağ Biti   : 2^n >= 2 => n = 1 (2 alt ağ)
+Eski Maske    : 11111111.00000000.00000000.00000000 = 255.0.0.0 (/8)
+Yeni Maske    : 11111111.10000000.00000000.00000000 = 255.128.0.0 (/9)
+Host / Alt Ağ : 2^23 - 2 = 8.388.606
+
+1. Alt Ağ:
+   Network ID  : 10.0.0.0/9
+   Host Aralığı: 10.0.0.1 - 10.127.255.254
+   Broadcast   : 10.127.255.255
+
+2. Alt Ağ:
+   Network ID  : 10.128.0.0/9
+   Host Aralığı: 10.128.0.1 - 10.255.255.254
+   Broadcast   : 10.255.255.255`,
+    'A sınıfında varsayılan maske /8\'dir. 2. oktetin en soldaki biti alt ağ biti yapıldığında 10.0.0.0/8 ağı iki büyük /9 alt ağına bölünür.',
+  ],
+  [
+    88,
+    'ba-ip-acik-uclu',
+    '111.0.0.0/8 A sınıfı IP aralığını 4 alt ağa (subnet) ayırınız. Yeni alt ağ maskesini, alt ağ başına kullanılabilir host sayısını ve 4 alt ağın Network ID, kullanılabilir IP aralığı ve Broadcast adreslerini yazınız.',
+    'A Sınıfı Alt Ağlara Bölme (4 Alt Ağ)',
+    'Yeni maske (/10), host sayısı ve 2. oktette 64\'er artan 4 alt ağı yazınız...',
+    '4 alt ağ için 2^n >= 4 => n = 2 bit 2. oktetten alınır. Yeni maske /10 (255.192.0.0), 2. oktet artış miktarı 256 - 192 = 64 olur.',
+    `Alt Ağ Biti   : 2^n >= 4 => n = 2 (4 alt ağ)
+Yeni Maske    : /8 + 2 = /10 (255.192.0.0)
+İkilik Maske  : 11111111.11000000.00000000.00000000
+Host / Alt Ağ : 2^22 - 2 = 4.194.302
+2. Oktet Artışı: 256 - 192 = 64
+
+1. Alt Ağ: 111.0.0.0   | 111.0.0.1   - 111.63.255.254  | Broadcast: 111.63.255.255
+2. Alt Ağ: 111.64.0.0  | 111.64.0.1  - 111.127.255.254 | Broadcast: 111.127.255.255
+3. Alt Ağ: 111.128.0.0 | 111.128.0.1 - 111.191.255.254 | Broadcast: 111.191.255.255
+4. Alt Ağ: 111.192.0.0 | 111.192.0.1 - 111.255.255.254 | Broadcast: 111.255.255.255`,
+    'A sınıfı /10 alt ağlamasında 2. oktet 0, 64, 128 ve 192 değerlerinden başlar; 3. ve 4. oktetler tamamen host bitlerine aittir.',
+  ],
+  [
+    89,
+    'ba-ip-acik-uclu',
+    '145.143.0.0/17 IP adresinde 4 adet alt ağ oluşturmak için gerekli işlemleri gerçekleştiriniz. Yeni maskeyi ve 4 alt ağın 3. ve 4. oktetlerini 8\'li bitler halinde (Ağ Biti | Alt Ağ Biti | Host Biti) göstererek ondalık ağ ve broadcast aralıklarını yazınız.',
+    'Sınıfsız (CIDR) Alt Ağlama (/17 -> /19)',
+    'Yeni maskeyi (/19), bit dağılımını ve 4 alt ağın başlangıç-bitiş adreslerini yazınız...',
+    '/17 nedeniyle 3. oktetin ilk biti sabit 0\'dır. 4 alt ağ için sonraki 2 bit (00, 01, 10, 11) alt ağ biti olur; yeni maske 17 + 2 = /19 (255.255.224.0) olur.',
+    `Yeni Maske    : /17 + 2 = /19 (255.255.224.0)
+Host / Alt Ağ : 2^13 - 2 = 8.190
+3. Oktet Yapısı: [1 bit Ağ (0)] [2 bit Alt Ağ] [5 bit Host]
+
+1. Alt Ağ:
+   Ağ (Min)  : 145.143 . 0|00|00000 . 00000000 = 145.143.0.0
+   Brc (Max) : 145.143 . 0|00|11111 . 11111111 = 145.143.31.255
+
+2. Alt Ağ:
+   Ağ (Min)  : 145.143 . 0|01|00000 . 00000000 = 145.143.32.0
+   Brc (Max) : 145.143 . 0|01|11111 . 11111111 = 145.143.63.255
+
+3. Alt Ağ:
+   Ağ (Min)  : 145.143 . 0|10|00000 . 00000000 = 145.143.64.0
+   Brc (Max) : 145.143 . 0|10|11111 . 11111111 = 145.143.95.255
+
+4. Alt Ağ:
+   Ağ (Min)  : 145.143 . 0|11|00000 . 00000000 = 145.143.96.0
+   Brc (Max) : 145.143 . 0|11|11111 . 11111111 = 145.143.127.255`,
+    'Orijinal /17 ağ bitine (3. oktetteki ilk 0 bitine) dokunulmaz. Yalnızca host kısmından 2 bit alt ağ biti olarak alınır; bu nedenle 4 alt ağ 0 ile 127 aralığını kapsar.',
+  ],
+  [
+    90,
+    'ba-ip-acik-uclu',
+    '191.87.0.0/18 IP adresinde 4 adet alt ağ oluşturmak için gerekli işlemleri gerçekleştiriniz. Yeni maskeyi ve 4 alt ağın 3. ve 4. oktetlerini 8\'li bitler halinde göstererek ondalık ağ ve broadcast aralıklarını yazınız.',
+    'Sınıfsız (CIDR) Alt Ağlama (/18 -> /20)',
+    'Yeni maskeyi (/20), bit dağılımını ve 4 alt ağın başlangıç-bitiş adreslerini yazınız...',
+    '/18 nedeniyle 3. oktetin ilk 2 biti (00) sabittir. 4 alt ağ için sonraki 2 bit (00, 01, 10, 11) alt ağ biti olur; yeni maske 18 + 2 = /20 (255.255.240.0) olur ve 3. oktet 16\'şar artar.',
+    `Yeni Maske    : /18 + 2 = /20 (255.255.240.0)
+Host / Alt Ağ : 2^12 - 2 = 4.094
+3. Oktet Yapısı: [2 bit Ağ (00)] [2 bit Alt Ağ] [4 bit Host]
+
+1. Alt Ağ:
+   Ağ (Min)  : 191.87 . 00|00|0000 . 00000000 = 191.87.0.0
+   Brc (Max) : 191.87 . 00|00|1111 . 11111111 = 191.87.15.255
+
+2. Alt Ağ:
+   Ağ (Min)  : 191.87 . 00|01|0000 . 00000000 = 191.87.16.0
+   Brc (Max) : 191.87 . 00|01|1111 . 11111111 = 191.87.31.255
+
+3. Alt Ağ:
+   Ağ (Min)  : 191.87 . 00|10|0000 . 00000000 = 191.87.32.0
+   Brc (Max) : 191.87 . 00|10|1111 . 11111111 = 191.87.47.255
+
+4. Alt Ağ:
+   Ağ (Min)  : 191.87 . 00|11|0000 . 00000000 = 191.87.48.0
+   Brc (Max) : 191.87 . 00|11|1111 . 11111111 = 191.87.63.255`,
+    '/18 bloğu 191.87.0.0 - 191.87.63.255 aralığını kapsar. 2 bit alt ağ biti eklenince /20 ile 16\'şar artan 4 eşit alt ağ elde edilir.',
+  ],
+  [
+    91,
+    'ba-ip-acik-uclu',
+    'IPv6 adresleme kurallarına göre aşağıdaki işlemleri yapınız:\na) 2001:0DB8:0400:965a:0000:0000:0000:0001 adresini :: kullanarak kısaltınız.\nb) 2001:0DB8:400:965a:0042::1 ve 2001:0DB8:400:965a:: adreslerinin tam (8 gruplu) hâlini yazınız.\nc) FE80:0000:0000:0000:02A0:D2FF:FEA5:E9F5/64 adresinin Ağ (Network) ve Host (Interface) kısımlarını ayırınız.',
+    'IPv6 Kısaltma, Açma ve Ön Ek Ayrımı',
+    'a) ...\nb) ...\nc) Ağ: ... / Host: ...',
+    'IPv6 8 adet 4 basamaklı onaltılık (hex) gruptan (128 bit) oluşur. Ardışık tümü sıfır olan gruplar :: ile bir kez kısaltılabilir; /64 ilk 4 grubu ağ, son 4 grubu host yapar.',
+    `a) Kısaltma:
+   2001:0DB8:0400:965a:0000:0000:0000:0001
+   => 2001:0DB8:400:965a::1  (baştaki sıfırlar da atılırsa: 2001:db8:400:965a::1)
+
+b) Tam (8 Gruplu) Biçim:
+   2001:0DB8:400:965a:0042::1 => 2001:0DB8:0400:965a:0042:0000:0000:0001
+   2001:0DB8:400:965a::       => 2001:0DB8:0400:965a:0000:0000:0000:0000
+
+c) FE80:0000:0000:0000:02A0:D2FF:FEA5:E9F5/64 Ayrımı:
+   Ağ No   (ilk 64 bit / 4 grup) : FE80:0000:0000:0000
+   Host No (son 64 bit / 4 grup) : 02A0:D2FF:FEA5:E9F5`,
+    'IPv6 adresleri 128 bittir ve her hex grubu 16 bittir. Bu yüzden /64 ön eki tam olarak ilk 4 grubu ağ adresi, son 4 grubu ise host adresi olarak ayırır.',
+  ],
+];
+
 const baSubtopicTitleById = new Map(
   baSubtopics.map((subtopic) => [subtopic.id, subtopic.title])
 );
 
-const rawBaQuestions: StudyQuestion[] = RAW_BA_QUESTIONS.map(
+const rawBaMcqQuestions: StudyQuestion[] = RAW_BA_QUESTIONS.map(
   ([number, subtopicId, text, options, correctKey, explanation]) => ({
     id: `ba-q${number}`,
     number,
@@ -1119,15 +1574,44 @@ const rawBaQuestions: StudyQuestion[] = RAW_BA_QUESTIONS.map(
   })
 );
 
+const rawBaOpenQuestions: StudyQuestion[] = RAW_BA_OPEN_QUESTIONS.map(
+  ([
+    number,
+    subtopicId,
+    text,
+    openTaskLabel,
+    openPlaceholder,
+    hint,
+    modelAnswer,
+    explanation,
+  ]) => ({
+    id: `ba-q${number}`,
+    number,
+    type: 'open',
+    text,
+    options: [],
+    openTaskLabel,
+    openPlaceholder,
+    hint,
+    modelAnswer,
+    modelAnswerIsCode: true,
+    explanation,
+    subtopicId,
+    subtopicTitle: baSubtopicTitleById.get(subtopicId) ?? 'Bilgisayar Ağları',
+  })
+);
+
+const rawBaQuestions: StudyQuestion[] = [...rawBaMcqQuestions, ...rawBaOpenQuestions];
+
 const { questions: baQuestions, report: baDedupReport } =
   deduplicateExactQuestions(rawBaQuestions);
 
 export const bilgisayarAglariTopic: StudyTopic = {
   id: 'bilgisayar-aglari',
   title: 'Bilgisayar Ağları',
-  subtitle: 'Vize + Final Karma Soru Bankası (70 Soru)',
+  subtitle: 'Vize + Final + Açık Uçlu IP Adresleme (91 Soru)',
   description:
-    'OSI ve TCP/IP katmanları, ağ topolojileri, kablolama, ağ cihazları, protokoller, IPv4/IPv6 adresleme ve alt ağlara bölme (subnetting) soruları.',
+    'OSI ve TCP/IP katmanları, ağ topolojileri, kablolama, ağ cihazları, protokoller, IPv4/IPv6 adresleme, test soruları ve açık uçlu IP adresleme / alt ağ (subnetting) uygulamaları.',
   createdAt: '2026-12-27',
   referenceTitle: 'Bilgisayar Ağları Hızlı Referans',
   referenceShortLabel: 'Ağ Özeti',

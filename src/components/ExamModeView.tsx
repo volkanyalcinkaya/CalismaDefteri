@@ -89,14 +89,32 @@ export const ExamModeView: React.FC<ExamModeViewProps> = ({
     [mcqTopics, selectedTopicId]
   );
 
-  const availableQuestions = useMemo(() => {
+  const allMcqQuestions = useMemo(() => {
     if (!examTopic) return [];
-    const mcqOnly = examTopic.questions.filter(
+    return examTopic.questions.filter(
       (q) => q.type !== 'open' && q.options.length > 0 && Boolean(q.correctKey)
     );
-    if (selectedSubtopic === 'all') return mcqOnly;
-    return mcqOnly.filter((q) => q.subtopicId === selectedSubtopic);
-  }, [examTopic, selectedSubtopic]);
+  }, [examTopic]);
+
+  const mcqSubtopics = useMemo(() => {
+    if (!examTopic) return [];
+    const subtopicIdsWithMcq = new Set(allMcqQuestions.map((q) => q.subtopicId));
+    return examTopic.subtopics.filter((st) => subtopicIdsWithMcq.has(st.id));
+  }, [examTopic, allMcqQuestions]);
+
+  useEffect(() => {
+    if (
+      selectedSubtopic !== 'all' &&
+      !mcqSubtopics.some((st) => st.id === selectedSubtopic)
+    ) {
+      setSelectedSubtopic('all');
+    }
+  }, [selectedSubtopic, mcqSubtopics]);
+
+  const availableQuestions = useMemo(() => {
+    if (selectedSubtopic === 'all') return allMcqQuestions;
+    return allMcqQuestions.filter((q) => q.subtopicId === selectedSubtopic);
+  }, [allMcqQuestions, selectedSubtopic]);
 
   useEffect(() => {
     if (availableQuestions.length > 0 && questionCount > availableQuestions.length) {
@@ -261,7 +279,7 @@ export const ExamModeView: React.FC<ExamModeViewProps> = ({
                 </select>
               </div>
 
-              {examTopic.subtopics.length > 1 && (
+              {mcqSubtopics.length > 1 && (
                 <div className="space-y-1.5">
                   <label htmlFor="exam-subtopic" className="text-xs font-medium text-slate-300">
                     Kapsam
@@ -273,9 +291,9 @@ export const ExamModeView: React.FC<ExamModeViewProps> = ({
                     className="w-full h-11 px-3 rounded-xl bg-[#0B0F17] border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
                   >
                     <option value="all" className="bg-[#121826]">
-                      Tüm Bölümler ({availableQuestions.length} soru)
+                      Tüm Bölümler ({allMcqQuestions.length} soru)
                     </option>
-                    {examTopic.subtopics.map((st) => (
+                    {mcqSubtopics.map((st) => (
                       <option key={st.id} value={st.id} className="bg-[#121826]">
                         {st.title}
                       </option>
